@@ -70,3 +70,11 @@ Di Drive, buka `results/svm_tuning_colab.json` untuk ringkasan, `results/svm_tun
 ```powershell
 .\.venv\Scripts\python.exe scripts/04_tune_svm.py --output-dir artifacts --run-name local
 ```
+
+## Uji BERT satu batch di Colab GPU
+
+Di Google Drive, buka **Skripsi Banking77 → notebooks → bert_smoke.ipynb** dengan Google Colaboratory. Pilih **Runtime → Change runtime type → Python 3 → T4 GPU** (GPU lain juga bisa), simpan, lalu klik **Run all**. Saat diminta memasang Drive, gunakan akun proyek. Notebook memakai PyTorch bawaan runtime GPU, Transformers 4.57.6 serta skrip `05_bert_smoke.py` dan `svm_common.py` dari `notebooks/runner/`.
+
+Skrip mencocokkan split dan pemetaan label terhadap laporan tuning SVM Colab. Sebanyak 16 pertanyaan fitting dipilih dengan seed 42 untuk satu langkah AdamW dengan learning rate 2e-5, weight decay 0,01, dan batas 128 token. Setelah memuat ulang model dan tokenizer dari checkpoint, skrip memeriksa token, pemetaan 77 label, logit, dan prediksi pada batch yang sama. Revisi sumber model dikunci agar eksperimen berikutnya dapat mengacu pada bobot awal yang sama. [Checkpoint sumber BERT](https://huggingface.co/google-bert/bert-base-uncased/tree/86b5e0934494bd15c9632b12f734a8a67f723594)
+
+Saat lulus, sel terakhir menampilkan **Uji BERT lulus** dan **Prediksi cocok 16/16**. Laporan terbaru ada di `results/bert_smoke_colab.json` dan menunjuk ke checkpoint uji di `models/bert_smoke_<id>/`. Setiap run yang berhasil menyimpan checkpoint tersendiri sekitar 440 MB. Angka 16/16 mengukur konsistensi setelah pemuatan ulang. Gunakan bobot BERT pralatih awal saat memulai eksperimen fine-tuning penuh.
