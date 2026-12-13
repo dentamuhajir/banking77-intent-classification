@@ -58,3 +58,9 @@ Notebook dan runner tersedia di Drive. Pada pemeriksaan lokal, 16 ID yang dipili
 Colab menyelesaikan satu langkah AdamW pada Tesla T4 dengan batch 16, seed 42, learning rate 2e-5, weight decay 0,01, dan batas 128 token. Loss batch adalah 4,433208. Setelah model dan tokenizer dimuat ulang di Colab, seluruh 16 label prediksi tetap sama. Nilai 16/16 mengukur konsistensi pemuatan ulang pada batch fitting. Pemeriksaan di laptop mengonfirmasi bahwa ID sampel, target untuk setiap ID, checksum split, dan pemetaan 77 label sesuai data eksperimen SVM. [Laporan Colab dan identitas checkpoint](artifacts/results/bert_smoke_colab.json)
 
 Keenam berkas checkpoint di Drive cocok dengan SHA-256 dalam laporan. Berkas bobot `model.safetensors` memiliki SHA-256 `46d86f56630d9525394e7a3d1c77d53821f7fd2d795d982bd6acf30b2079e4c6`. Pemetaan dua arah pada konfigurasi checkpoint juga cocok dengan 77 label resmi. Tahap berikutnya adalah menyiapkan dua run fine-tuning dari bobot pralatih awal dengan learning rate 2e-5 dan 5e-5 pada seed 42.
+
+## 13 Desember 2026 · Persiapan fine-tuning BERT seed 42
+
+Notebook `bert_tuning.ipynb` dan runner `06_tune_bert.py` siap di Drive. Setiap learning rate memakai nilai konstan dan memulai pelatihan dari revisi BERT pralatih yang sama. Uji teknis pada CPU menggunakan BERT kecil dengan bobot awal acak serta split 8.003/2.000 yang diaudit. Uji ini memeriksa batas pemotongan token, kedua learning rate, penghentian dini, pemilihan saat skor seri, macro-F1 dari prediksi per ID, dan pemuatan ulang checkpoint. Simulasi putus sebelum kandidat kedua menunjukkan kandidat pertama yang selesai dapat digunakan kembali. Perubahan berkas prediksi kandidat terdeteksi saat verifikasi checksum.
+
+Eksperimen utama menunggu eksekusi di Colab GPU. Sumber hasilnya adalah `results/bert_tuning_seed42.json` di Drive serta laporan per kandidat yang ditunjuk berkas tersebut. [Panduan Colab](README.md#fine-tuning-bert-pada-seed-42)

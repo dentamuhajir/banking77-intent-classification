@@ -78,3 +78,13 @@ Di Google Drive, buka **Skripsi Banking77 → notebooks → bert_smoke.ipynb** d
 Skrip mencocokkan split dan pemetaan label terhadap laporan tuning SVM Colab. Sebanyak 16 pertanyaan fitting dipilih dengan seed 42 untuk satu langkah AdamW dengan learning rate 2e-5, weight decay 0,01, dan batas 128 token. Setelah memuat ulang model dan tokenizer dari checkpoint, skrip memeriksa token, pemetaan 77 label, logit, dan prediksi pada batch yang sama. Revisi sumber model dikunci agar eksperimen berikutnya dapat mengacu pada bobot awal yang sama. [Checkpoint sumber BERT](https://huggingface.co/google-bert/bert-base-uncased/tree/86b5e0934494bd15c9632b12f734a8a67f723594)
 
 Saat lulus, sel terakhir menampilkan **Uji BERT lulus** dan **Prediksi cocok 16/16**. Laporan terbaru ada di `results/bert_smoke_colab.json` dan menunjuk ke checkpoint uji di `models/bert_smoke_<id>/`. Setiap run yang berhasil menyimpan checkpoint tersendiri sekitar 440 MB. Angka 16/16 mengukur konsistensi setelah pemuatan ulang. Gunakan bobot BERT pralatih awal saat memulai eksperimen fine-tuning penuh.
+
+## Fine-tuning BERT pada seed 42
+
+Buka **Skripsi Banking77 → notebooks → bert_tuning.ipynb** di Google Colab. Pilih **Python 3 → T4 GPU**, klik **Save → Run all**, lalu hubungkan Drive akun proyek. Dua kandidat dilatih berurutan dari revisi bobot pralatih yang sama. Setiap kandidat memakai 8.003 pertanyaan fitting, batch 16, batas 128 token, AdamW dengan weight decay 0,01, dan learning rate konstan (2e-5 atau 5e-5). Notebook menampilkan kemajuan tiap 100 batch dan skor setelah evaluasi pada 2.000 pertanyaan validasi di akhir setiap epoch.
+
+Pelatihan berakhir setelah maksimum lima epoch atau dua epoch berturut-turut tanpa perbaikan macro-F1. Skor terbaik yang seri dalam satu run memilih epoch lebih awal. Skor terbaik yang seri antar-run memilih learning rate lebih kecil. Runner memuat ulang checkpoint dan tokenizer pemenang tiap run serta membandingkan seluruh prediksi validasi.
+
+Saat muncul **Tuning BERT selesai**, lihat `results/bert_tuning_seed42.json` untuk hasil kedua learning rate dan lokasi checkpoint terpilih. Setiap direktori kandidat di `models/` memuat `checkpoint/`, `report.json` (riwayat skor dan durasi tiap epoch, proporsi teks terpotong, konfigurasi, lingkungan, dan checksum), serta `validation_predictions.csv` dengan ID baris train resmi. Dua checkpoint memerlukan sekitar 880 MB di Drive.
+
+Jika sesi terputus, jalankan semua sel kembali dari satu sesi GPU. Kandidat yang sudah selesai diverifikasi dan digunakan kembali. Kandidat yang masih dilatih mengulang dari epoch pertama. Tunggu ringkasan kedua run sebelum memilih learning rate untuk seed 13 dan 2026.
