@@ -88,3 +88,9 @@ Pelatihan berakhir setelah maksimum lima epoch atau dua epoch berturut-turut tan
 Saat muncul **Tuning BERT selesai**, lihat `results/bert_tuning_seed42.json` untuk hasil kedua learning rate dan lokasi checkpoint terpilih. Setiap direktori kandidat di `models/` memuat `checkpoint/`, `report.json` (riwayat skor dan durasi tiap epoch, proporsi teks terpotong, konfigurasi, lingkungan, dan checksum), serta `validation_predictions.csv` dengan ID baris train resmi. Dua checkpoint memerlukan sekitar 880 MB di Drive.
 
 Jika sesi terputus, jalankan semua sel kembali dari satu sesi GPU. Kandidat yang sudah selesai diverifikasi dan digunakan kembali. Kandidat yang masih dilatih mengulang dari epoch pertama. Tunggu ringkasan kedua run sebelum memilih learning rate untuk seed 13 dan 2026.
+
+## Pengulangan BERT pada seed 13 dan 2026
+
+Buka **Skripsi Banking77 → notebooks → bert_seeds.ipynb** dan jalankan semua sel pada GPU, sebaiknya T4 seperti kedua run seleksi. Notebook membaca `results/bert_tuning_seed42.json` dan memeriksa identitas serta checksum checkpoint pemenang. Seed 42 memakai hasil yang sudah tersimpan. Seed 13 dan 2026 masing-masing memulai pelatihan dari bobot pralatih awal dengan learning rate pemenang, indeks fitting/validasi yang sama, dan aturan pemilihan epoch yang sama.
+
+Tunggu hingga muncul **Pengulangan BERT selesai**. Ringkasan `results/bert_seeds_validation.json` memuat skor validasi, epoch terpilih, serta lokasi artefak tiap seed, rata-rata ketiga skor, dan simpangan baku sampel. Setiap run tambahan menyimpan checkpoint sekitar 440 MB. Jika Colab terputus, ulangi **Run all**. Run tambahan yang sudah selesai akan digunakan kembali setelah pemeriksaan checksum.

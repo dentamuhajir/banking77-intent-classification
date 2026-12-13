@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import platform
+import statistics
 import time
 from importlib.metadata import version
 from pathlib import Path
@@ -72,10 +73,10 @@ def best_epoch(history):
     return max(history, key=lambda row: row["validation_macro_f1"])
 
 
-def train_candidate(stage, rate, data, train_samples, valid_samples, tokenizer, device):
-    set_seed(SEED)
+def train_candidate(stage, rate, data, train_samples, valid_samples, tokenizer, device, seed=SEED):
+    set_seed(seed)
     collate = DataCollatorWithPadding(tokenizer)
-    generator = torch.Generator().manual_seed(SEED)
+    generator = torch.Generator().manual_seed(seed)
     training = DataLoader(train_samples, batch_size=BATCH_SIZE, collate_fn=collate, shuffle=True, generator=generator)
     validation = DataLoader(valid_samples, batch_size=BATCH_SIZE, collate_fn=collate, shuffle=False)
     label_to_id = {label: i for i, label in enumerate(data.labels)}
@@ -112,7 +113,7 @@ def train_candidate(stage, rate, data, train_samples, valid_samples, tokenizer, 
             "validation_macro_f1": score, "train_validation_seconds": time.monotonic() - started,
         })
         best = best_epoch(history)
-        print(f"LR {rate:g} | epoch {epoch}/{EPOCHS} | macro-F1 validasi {score:.6f}", flush=True)
+        print(f"Seed {seed} | LR {rate:g} | epoch {epoch}/{EPOCHS} | macro-F1 validasi {score:.6f}", flush=True)
         if epoch == best["epoch"]:
             model.save_pretrained(checkpoint, safe_serialization=True)
             best_predictions = predicted
@@ -137,7 +138,26 @@ def train_candidate(stage, rate, data, train_samples, valid_samples, tokenizer, 
             "reload_matches": len(reloaded)}
 
 
-def tune(project, device):
+def seed42_winner(project, protocol):
+    selection = load_json(project / "results/bert_tuning_seed42.json")
+    runs = selection["runs"]
+    if (selection["config"] != protocol or len(runs) != len(RATES)
+            or {r["learning_rate"] for r in runs} != set(RATES)):
+        raise ValueError("Protokol atau kandidat seed 42 berbeda dari hasil seleksi.")
+    winner = max(runs, key=lambda r: (r["validation_macro_f1"], -r["learning_rate"]))
+    rate = winner["learning_rate"]
+    folder = project / "models" / f"bert_seed42_lr{rate:g}"
+    if (winner != selection["winner"] or winner["directory"] != folder.relative_to(project).as_posix()
+            or sha256(folder / "report.json") != winner["report_sha256"]):
+        raise ValueError("Identitas run pemenang seed 42 tidak cocok.")
+    report = load_json(folder / "report.json")
+    if (report["config"] != {**protocol, "learning_rate": rate} or file_hashes(folder) != report["sha256"]
+            or any(report[k] != winner[k] for k in ("best_epoch", "validation_macro_f1", "reload_matches"))):
+        raise ValueError("Artefak pemenang seed 42 berbeda dari laporan.")
+    return winner
+
+
+def tune(project, device, repeat_seeds=False):
     data = read_development_data(project / "data")
     mapping_path = project / "data/processed/label_mapping.json"
     mapping = load_json(mapping_path)
@@ -160,9 +180,16 @@ def tune(project, device):
     models = project / "models"
     models.mkdir(exist_ok=True, parents=True)
     runs = []
-    for rate in RATES:
-        config = {**protocol, "learning_rate": rate}
-        folder = models / f"bert_seed{SEED}_lr{rate:g}"
+    if repeat_seeds:
+        reference_run = seed42_winner(project, protocol)
+        runs.append({**reference_run, "seed": SEED})
+        candidates = [(s, reference_run["learning_rate"]) for s in (13, 2026)]
+    else:
+        candidates = [(SEED, rate) for rate in RATES]
+    for seed, rate in candidates:
+        config = {**protocol, "seed": seed, "learning_rate": rate}
+        folder = models / f"bert_seed{seed}_lr{rate:g}"
+        print(f"Seed {seed} | LR {rate:g}", flush=True)
         if folder.exists():
             report = load_json(folder / "report.json")
             if report["config"] != config or file_hashes(folder) != report["sha256"]:
@@ -172,7 +199,7 @@ def tune(project, device):
             with TemporaryDirectory(dir=models) as tmp:
                 stage = Path(tmp) / "candidate"
                 stage.mkdir()
-                report = train_candidate(stage, rate, data, train_samples, valid_samples, tokenizer, device)
+                report = train_candidate(stage, rate, data, train_samples, valid_samples, tokenizer, device, seed=seed)
                 report.update({
                     "config": config, "sha256": file_hashes(stage), "python": platform.python_version(),
                     "device": torch.cuda.get_device_name(device) if device.type == "cuda" else device.type,
@@ -184,22 +211,37 @@ def tune(project, device):
         runs.append({"learning_rate": rate, "best_epoch": report["best_epoch"],
                      "validation_macro_f1": report["validation_macro_f1"], "reload_matches": report["reload_matches"],
                      "directory": folder.relative_to(project).as_posix(), "report_sha256": sha256(folder / "report.json")})
-    winner = max(runs, key=lambda r: (r["validation_macro_f1"], -r["learning_rate"]))
+        if repeat_seeds:
+            runs[-1]["seed"] = seed
     results = project / "results"
+    if repeat_seeds:
+        scores = [r["validation_macro_f1"] for r in runs]
+        payload = {"learning_rate": reference_run["learning_rate"], "split_sha256": data.split_hash,
+                   "seed42_selection_sha256": sha256(results / "bert_tuning_seed42.json"),
+                   "runs": runs, "mean_validation_macro_f1": statistics.mean(scores),
+                   "sample_sd_validation_macro_f1": statistics.stdev(scores)}
+        filename = "bert_seeds_validation.json"
+        message = f"Pengulangan BERT selesai. Macro-F1 validasi rata-rata {statistics.mean(scores):.6f} (3 seed)."
+    else:
+        winner = max(runs, key=lambda r: (r["validation_macro_f1"], -r["learning_rate"]))
+        payload = {"config": protocol, "runs": runs, "winner": winner}
+        filename = "bert_tuning_seed42.json"
+        message = (f"Tuning BERT selesai. LR {winner['learning_rate']:g}, epoch {winner['best_epoch']}, "
+                   f"macro-F1 validasi {winner['validation_macro_f1']:.6f}, "
+                   f"prediksi cocok {winner['reload_matches']}/{len(data.val_ids)}.")
     with TemporaryDirectory(dir=results) as tmp:
-        summary = Path(tmp) / "bert_tuning_seed42.json"
-        write_json(summary, {"config": protocol, "runs": runs, "winner": winner})
+        summary = Path(tmp) / filename
+        write_json(summary, payload)
         summary.replace(results / summary.name)
-    print(f"Tuning BERT selesai. LR {winner['learning_rate']:g}, epoch {winner['best_epoch']}, "
-          f"macro-F1 validasi {winner['validation_macro_f1']:.6f}, "
-          f"prediksi cocok {winner['reload_matches']}/{len(data.val_ids)}.", flush=True)
+    print(message, flush=True)
     return runs
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True, type=Path)
+    parser.add_argument("--repeat-seeds", action="store_true", help="Gunakan LR pemenang untuk seed 13 dan 2026.")
     args = parser.parse_args()
     if not torch.cuda.is_available():
         parser.error("Aktifkan GPU di Colab lalu jalankan semua sel.")
-    tune(args.project, torch.device("cuda"))
+    tune(args.project, torch.device("cuda"), repeat_seeds=args.repeat_seeds)
