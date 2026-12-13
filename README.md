@@ -14,6 +14,18 @@ Skripsi ini membandingkan kedua model pada 77 intent berbahasa Inggris. Target d
 
 Backend FastAPI dan frontend Next.js mengikuti setelah pemilihan model. Baca [protokol audit](docs/audit-data.md) sebelum menyiapkan data. Keputusan metode dan hasil aktual dicatat di [log penelitian](LOGBOOK.md).
 
+## Menutup pekerjaan dan menyiapkan rilis
+
+| Kapan | Apa yang diperbarui |
+|---|---|
+| Satu perubahan kode selesai | Periksa lewat cara pemakaian yang terdampak, misalnya perintah terminal, sel notebook, endpoint, atau halaman web. Buat satu commit lokal dengan pesan yang menyebut perubahan. Perbaikan rutin cukup dicatat di pesan commit. |
+| Cara menjalankan proyek berubah | Perbarui petunjuk di README ini dalam commit yang sama. Untuk Colab, sebutkan nama notebook, CPU atau GPU, langkah yang diklik, dan lokasi keluaran. Jika notebook memakai runner dari Drive, cocokkan salinan yang akan dijalankan dengan kode repo. |
+| Eksperimen menghasilkan bukti atau ada keputusan metode | Tambahkan entri bertanggal di [log penelitian](LOGBOOK.md) bersama laporan ringkas dalam commit terkait. Catat konfigurasi, split dan seed yang dipakai, hasil aktual, alasan keputusan, serta lokasi bukti. Untuk model, sertakan nama berkas Drive dan SHA-256 agar versi yang dipakai bisa ditemukan lagi. |
+| Satu tahap roadmap selesai | Cocokkan hasil dengan kolom “Kapan selesai” pada Roadmap Coding Banking77 di workspace skripsi. Centang tugas yang sudah terbukti, tautkan laporan atau entri logbook, lalu pindahkan penanda tugas aktif. Jika eksekusi Colab masih menunggu, centang persiapan kode dan biarkan hasil eksperimen terbuka. |
+| Perlu versi tetap untuk bimbingan atau demo | Pilih commit yang sudah diuji. Bila perlu dirujuk kembali dengan sebuah nama, beri tag Git pada commit itu. Catatan rilis cukup memuat tag dan commit, kemampuan yang bisa didemokan, cara menjalankannya, hasil pemeriksaan, versi model atau tautan bukti, serta keterbatasan yang masih ada. Tag lokal dan publikasi GitHub Release merupakan langkah terpisah. |
+
+**Contoh untuk tuning SVM.** Saat skrip dan notebook siap, commit kodenya beserta petunjuk Colab dan tandai “siap dijalankan di Colab” pada roadmap. Setelah run selesai, periksa 12 baris hasil serta kecocokan 2.000 prediksi setelah model pemenang dimuat ulang. Simpan pipeline di Drive, lalu commit ringkasan hasil dan entri logbook. Sesudah bukti itu tersedia, centang tuning SVM dan jadikan uji BERT satu batch sebagai tugas aktif.
+
 ## Mengulang persiapan data
 
 Jalankan dari root repo pada PowerShell dengan Python 3.11.
