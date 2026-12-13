@@ -58,3 +58,15 @@ Untuk mengulang pemeriksaan lokal dengan konfigurasi yang sama, gunakan perintah
 ```powershell
 .\.venv\Scripts\python.exe scripts/03_train_svm.py --output-dir artifacts --run-name local
 ```
+
+## Tuning 12 konfigurasi TF-IDF–SVM
+
+Buka **Google Drive → Skripsi Banking77 → notebooks → svm_tuning.ipynb** dengan Google Colaboratory. Gunakan runtime CPU, klik **Jalankan semua**, lalu pasang Drive akun proyek. Notebook menggunakan `04_tune_svm.py`, `svm_common.py`, dan `requirements.txt` dari `notebooks/runner/`. Jika memperbarui skrip baseline di Drive, sertakan juga `svm_common.py` di folder runner tersebut.
+
+Skrip memakai train resmi, indeks fitting/validasi, urutan label resmi, serta laporan baseline untuk lingkungan yang dipilih. Hentikan pemeriksaan untuk menelusuri perubahan jika baris pembanding memberi macro-F1 yang berbeda dari baseline pada enam desimal. Sel terakhir memeriksa checksum keluaran dan menampilkan 12 konfigurasi, skor baseline, konfigurasi pemenang, dan jumlah prediksi yang cocok setelah model dimuat ulang.
+
+Di Drive, buka `results/svm_tuning_colab.json` untuk ringkasan, `results/svm_tuning_colab.csv` untuk 12 skor, dan `results/svm_tuning_colab_predictions.csv` untuk prediksi pemenang per ID validasi. Model pemenang disimpan di `models/svm_tuned_colab.joblib`. Untuk mengulang di laptop, jalankan perintah berikut dari root repo dengan laporan baseline lokal di `artifacts/results/`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/04_tune_svm.py --output-dir artifacts --run-name local
+```
