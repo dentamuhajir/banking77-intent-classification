@@ -1,0 +1,36 @@
+{
+  "learning_rate": 5e-05,
+  "split_sha256": "609612f252faf7af963e08178b449d046d93ea0c03dedf4c30136ee2d01d28f0",
+  "seed42_selection_sha256": "b7899b5c2d01f4c445743ded7e8d0053fef35b13294025d25df25c66fe53bd70",
+  "runs": [
+    {
+      "learning_rate": 5e-05,
+      "best_epoch": 5,
+      "validation_macro_f1": 0.9203399041477823,
+      "reload_matches": 2000,
+      "directory": "models/bert_seed42_lr5e-05",
+      "report_sha256": "15b6a8caee8905bc06f6fde187279047f89e685c0afda5b0eef6ca2fe73bc043",
+      "seed": 42
+    },
+    {
+      "learning_rate": 5e-05,
+      "best_epoch": 4,
+      "validation_macro_f1": 0.9131458678741148,
+      "reload_matches": 2000,
+      "directory": "models/bert_seed13_lr5e-05",
+      "report_sha256": "a8e7b1a9187d98e298b3c956fe650fd2893fc3bc933dec44fbf26a044cee28d1",
+      "seed": 13
+    },
+    {
+      "learning_rate": 5e-05,
+      "best_epoch": 4,
+      "validation_macro_f1": 0.9145016538808235,
+      "reload_matches": 2000,
+      "directory": "models/bert_seed2026_lr5e-05",
+      "report_sha256": "2012cdc6482a81d392b107efa7f1710281b4ae9616089c849342c093d8451f7f",
+      "seed": 2026
+    }
+  ],
+  "mean_validation_macro_f1": 0.9159958086342402,
+  "sample_sd_validation_macro_f1": 0.003822684043585007
+}

@@ -72,3 +72,17 @@ Kedua run menyelesaikan lima epoch pada Tesla T4. Learning rate 2e-5 mencapai ma
 Learning rate 5e-5 dipilih untuk seed 13 dan 2026. Selisih macro-F1 validasi BERT seed 42 terhadap SVM terpilih ialah +0,034296. Keenam berkas checkpoint pemenang di Drive cocok dengan SHA-256 laporan. SHA-256 bobot `models/bert_seed42_lr5e-05/checkpoint/model.safetensors` adalah `0c271660418c0e16dbf274e5fb6eb8bb2a332de1610d35049db399af091fcef6`. Kedua eksperimen ini menggunakan data fitting dan validasi.
 
 Notebook `bert_seeds.ipynb` siap di Drive untuk dua run tambahan dari bobot pralatih awal. Uji teknis pada CPU dengan BERT kecil memeriksa pemisahan seed pelatihan dan seed split, penggunaan kembali run 42, pemulihan setelah interupsi, serta perhitungan rata-rata dan simpangan baku sampel dari tiga skor. Salinan notebook dan runner di Drive cocok dengan repo. [Petunjuk Colab](README.md#pengulangan-bert-pada-seed-13-dan-2026)
+
+## 13 Desember 2026 · Validasi BERT pada tiga seed untuk Bab 4
+
+Ketiga run menggunakan learning rate 5e-5 pada Tesla T4, dengan 8.003 pertanyaan fitting dan 2.000 pertanyaan validasi yang sama. Seed pelatihan berubah, sedangkan seed split tetap 42. Run seed 42 menggunakan kembali checkpoint pemenang seleksi learning rate. Epoch terpilih adalah epoch dengan macro-F1 validasi tertinggi pada masing-masing run.
+
+| Seed pelatihan | Epoch terpilih | Macro-F1 validasi |
+|---:|---:|---:|
+| 13 | 4 | 0,913146 |
+| 42 | 5 | 0,920340 |
+| 2026 | 4 | 0,914502 |
+
+Rata-rata macro-F1 validasi adalah **0,915996** dengan **simpangan baku sampel 0,003823** (tiga seed, pembagi n−1). Perhitungan menggunakan skor sebelum pembulatan. Untuk setiap run, ID dan label acuan cocok dengan split yang diaudit. Menghitung ulang macro-F1 dari 2.000 prediksi per ID menghasilkan skor yang sama dengan laporan. Colab mencatat 2.000/2.000 prediksi identik setelah checkpoint dimuat ulang pada masing-masing seed. [Ringkasan tiga seed](artifacts/results/bert_seeds_validation.json) · [Seed 13](artifacts/results/bert_seed13_lr5e-05_report.json) · [Seed 42](artifacts/results/bert_seed42_lr5e-05_report.json) · [Seed 2026](artifacts/results/bert_seed2026_lr5e-05_report.json)
+
+Untuk pemilihan model prototipe, perbandingan yang ditetapkan menggunakan artefak seed 42. BERT memperoleh 0,920340 dan SVM memperoleh 0,886044 pada validasi, dengan selisih +0,034296. Sesuai ambang 0,005, BERT memenuhi kriteria kualitas. Tahap berikutnya adalah pemeriksaan solver SVM untuk pengulangan seed sesuai Bab 3, benchmark inferensi kedua artefak pada CPU laptop, dan pencatatan keputusan sebelum evaluasi test resmi.

@@ -1,0 +1,85 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 2.854002022093778,
+      "validation_macro_f1": 0.7231300978555957,
+      "train_validation_seconds": 66.56984359300031
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.7598904194506976,
+      "validation_macro_f1": 0.8702232597269961,
+      "train_validation_seconds": 68.37172245400006
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.31517915255827084,
+      "validation_macro_f1": 0.907782562821245,
+      "train_validation_seconds": 71.25026213599995
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.1854583072742231,
+      "validation_macro_f1": 0.9131458678741148,
+      "train_validation_seconds": 72.08333827199976
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.1142350267095222,
+      "validation_macro_f1": 0.8978051042616494,
+      "train_validation_seconds": 72.030582675
+    }
+  ],
+  "best_epoch": 4,
+  "validation_macro_f1": 0.9131458678741148,
+  "reload_matches": 2000,
+  "config": {
+    "model": "google-bert/bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "seed": 13,
+    "split_seed": 42,
+    "split_sha256": "609612f252faf7af963e08178b449d046d93ea0c03dedf4c30136ee2d01d28f0",
+    "label_mapping_sha256": "94ca0af24018a051195acb45ce6a214dc1b7a6bdbc73c176e2f979effb2f6e3f",
+    "data_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+    "max_length": 128,
+    "batch_size": 16,
+    "max_epochs": 5,
+    "patience": 2,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "lr_schedule": "constant",
+    "truncation": {
+      "fitting": {
+        "rows": 8003,
+        "truncated": 0,
+        "fraction": 0.0
+      },
+      "validation": {
+        "rows": 2000,
+        "truncated": 0,
+        "fraction": 0.0
+      }
+    },
+    "learning_rate": 5e-05
+  },
+  "sha256": {
+    "checkpoint/config.json": "30da41e554502132bfb5ba5465e0f259a47dd670573c46414f00e0f2f207327a",
+    "checkpoint/model.safetensors": "550bc1f8d00ecbd4c3336ac56b98cff3b88c7fefe0c71071038cc61ff929c6a2",
+    "checkpoint/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "checkpoint/tokenizer.json": "79ea220416a57ca8acdf069d71875d5d2ddadef66021aeb6c120a7c546c04344",
+    "checkpoint/tokenizer_config.json": "1071891f831914618d066d6dbad054f6b655fa90fc77f7b9a1a9ad5ac0519a11",
+    "checkpoint/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "validation_predictions.csv": "890e841ae7077ced547aaa8dd6bd1d83d58e1c658c93ed7816555eb4250ce9ce"
+  },
+  "python": "3.13.18",
+  "device": "Tesla T4",
+  "cuda": "13.0",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "scikit-learn": "1.6.1",
+    "safetensors": "0.8.0"
+  }
+}
