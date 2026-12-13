@@ -58,10 +58,10 @@ def read_development_data(data_dir):
     )
 
 
-def fit_svm(data, ngram_range, min_df, c):
+def fit_svm(data, ngram_range, min_df, c, seed=42):
     pipeline = Pipeline([
         ("tfidf", TfidfVectorizer(ngram_range=ngram_range, min_df=min_df, max_df=1.0, max_features=None)),
-        ("svm", LinearSVC(C=c, random_state=42, max_iter=1000)),
+        ("svm", LinearSVC(C=c, random_state=seed, max_iter=1000)),
     ])
     with warnings.catch_warnings(record=True) as captured:
         warnings.simplefilter("always", ConvergenceWarning)

@@ -1,0 +1,56 @@
+{
+  "data_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "split_sha256": "609612f252faf7af963e08178b449d046d93ea0c03dedf4c30136ee2d01d28f0",
+  "split_seed": 42,
+  "scikit_learn": "1.6.1",
+  "fitting_rows": 8003,
+  "features": 20887,
+  "validation_rows": 2000,
+  "effective_dual": true,
+  "solver": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": "auto",
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "loss": "squared_hinge",
+    "max_iter": 1000,
+    "multi_class": "ovr",
+    "penalty": "l2",
+    "random_state": 42,
+    "tol": 0.0001,
+    "verbose": 0
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "validation_macro_f1": 0.8860436122831523,
+      "converged": true,
+      "iterations": 42,
+      "model_filename": "svm_tuned_colab.joblib",
+      "model_sha256": "9b8c82e1b945f2252893b21c409089596e80f2e53c3c148aa5fba142f704d6e2",
+      "changed_vs_seed42": 0
+    },
+    {
+      "seed": 13,
+      "validation_macro_f1": 0.8860436122831523,
+      "converged": true,
+      "iterations": 41,
+      "model_filename": "svm_tuned_seed13.joblib",
+      "model_sha256": "0fc8162e5ba8e4dff968b458ddb972f2f089df4da28be615758c6867c5d6ad90",
+      "changed_vs_seed42": 0
+    },
+    {
+      "seed": 2026,
+      "validation_macro_f1": 0.8860436122831523,
+      "converged": true,
+      "iterations": 41,
+      "model_filename": "svm_tuned_seed2026.joblib",
+      "model_sha256": "3abcf42ae8d12ac55c0a1b2cdf21317f5c5045344ab2a160700e294c799c39c8",
+      "changed_vs_seed42": 0
+    }
+  ],
+  "mean_validation_macro_f1": 0.8860436122831523,
+  "sample_sd_validation_macro_f1": 0.0,
+  "predictions_sha256": "b6bf29758a9d049d67aff81d74a8f6b3a78c98a6c1302e150c9c0216d1a30979"
+}
