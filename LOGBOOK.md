@@ -52,3 +52,9 @@ Sebelas dari 12 konfigurasi menghasilkan macro-F1 identik di kedua lingkungan. U
 ## 13 Desember 2026 · Persiapan uji BERT satu batch
 
 Notebook dan runner tersedia di Drive. Pada pemeriksaan lokal, 16 ID yang dipilih dengan seed 42 seluruhnya berada di fitting, teks serta targetnya cocok dengan train resmi, dan urutan 77 label cocok dengan laporan SVM. Pemeriksaan juga menolak checksum pemetaan yang berbeda. Salinan notebook, runner, dan masukan di Drive telah dicocokkan dengan repo. Uji satu langkah AdamW dan pemuatan ulang checkpoint menunggu eksekusi GPU Colab. [Panduan menjalankan notebook](README.md#uji-bert-satu-batch-di-colab-gpu)
+
+## 13 Desember 2026 · Hasil uji BERT satu batch
+
+Colab menyelesaikan satu langkah AdamW pada Tesla T4 dengan batch 16, seed 42, learning rate 2e-5, weight decay 0,01, dan batas 128 token. Loss batch adalah 4,433208. Setelah model dan tokenizer dimuat ulang di Colab, seluruh 16 label prediksi tetap sama. Nilai 16/16 mengukur konsistensi pemuatan ulang pada batch fitting. Pemeriksaan di laptop mengonfirmasi bahwa ID sampel, target untuk setiap ID, checksum split, dan pemetaan 77 label sesuai data eksperimen SVM. [Laporan Colab dan identitas checkpoint](artifacts/results/bert_smoke_colab.json)
+
+Keenam berkas checkpoint di Drive cocok dengan SHA-256 dalam laporan. Berkas bobot `model.safetensors` memiliki SHA-256 `46d86f56630d9525394e7a3d1c77d53821f7fd2d795d982bd6acf30b2079e4c6`. Pemetaan dua arah pada konfigurasi checkpoint juga cocok dengan 77 label resmi. Tahap berikutnya adalah menyiapkan dua run fine-tuning dari bobot pralatih awal dengan learning rate 2e-5 dan 5e-5 pada seed 42.
