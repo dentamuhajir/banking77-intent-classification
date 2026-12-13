@@ -7,5 +7,6 @@ data/raw/*
 data/processed/*.csv
 artifacts/models/
 artifacts/results/*_predictions.csv
+artifacts/validation_cpu/observations.csv
 *.joblib
 *.safetensors

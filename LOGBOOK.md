@@ -90,3 +90,15 @@ Untuk pemilihan model prototipe, perbandingan yang ditetapkan menggunakan artefa
 ## 13 Desember 2026 · Pemeriksaan seed LinearSVC
 
 Pada matriks fitting dengan 8.003 baris dan 20.887 fitur, scikit-learn 1.6.1 memilih solver dual untuk konfigurasi LinearSVC terpilih. Pemeriksaan lokal pada seed 13 dan 2026 menggunakan split dan parameter yang sama dengan seed 42. Keduanya konvergen dalam 41 iterasi, dibandingkan dengan 42 iterasi pada run acuan. Semua 2.000 prediksi identik dengan acuan untuk kedua seed tambahan. Macro-F1 validasi tiga seed adalah 0,886044 dengan simpangan baku sampel 0. [Laporan seed SVM dan checksum](artifacts/results/svm_seeds_validation.json)
+
+## 13 Desember 2026 · Latency validasi dan pembekuan model prototipe
+
+Laptop AMD Ryzen 5 6600H menjalankan kedua model seed 42 pada CPU dengan satu thread, batch 1, dan 100 permintaan pemanasan per pipeline dari fitting. Tiga putaran memproses 2.000 pertanyaan validasi dalam urutan ID yang sama bagi kedua model. Timer mencakup pemrosesan teks sampai label. Seluruh 12.000 label hasil pengukuran cocok dengan prediksi acuan masing-masing. Median dan p95 berikut dihitung ulang dari catatan per ID.
+
+| Seed urutan | Median SVM (ms) | p95 SVM (ms) | Median BERT (ms) | p95 BERT (ms) |
+|---:|---:|---:|---:|---:|
+| 2026 | 1,314 | 2,061 | 108,007 | 189,254 |
+| 2027 | 1,109 | 1,947 | 117,442 | 204,338 |
+| 2028 | 1,424 | 2,544 | 120,345 | 206,691 |
+
+Median dari tiga median putaran adalah **1,314 ms untuk SVM** dan **117,442 ms untuk BERT** pada laptop ini. Selisih macro-F1 validasi seed 42 sebesar **+0,034296** untuk BERT melampaui toleransi 0,005. Sesuai aturan Bab 3, model prototipe dibekukan sebagai **bert-s42-0c271660418c**, checkpoint BERT epoch 5 dengan learning rate 5e-5. Evaluasi performa pada test resmi dijadwalkan setelah keputusan ini. Versi pustaka, ukuran model, dan ukuran tiap putaran tersedia di laporan. Observasi per pertanyaan tersimpan di Drive pada `Skripsi Banking77/results/validation_cpu/observations.csv`. [Benchmark CPU](artifacts/validation_cpu/benchmark.json) · [Keputusan dan identitas artefak](artifacts/validation_cpu/model_selection.json)

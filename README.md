@@ -94,3 +94,17 @@ Jika sesi terputus, jalankan semua sel kembali dari satu sesi GPU. Kandidat yang
 Buka **Skripsi Banking77 → notebooks → bert_seeds.ipynb** dan jalankan semua sel pada GPU, sebaiknya T4 seperti kedua run seleksi. Notebook membaca `results/bert_tuning_seed42.json` dan memeriksa identitas serta checksum checkpoint pemenang. Seed 42 memakai hasil yang sudah tersimpan. Seed 13 dan 2026 masing-masing memulai pelatihan dari bobot pralatih awal dengan learning rate pemenang, indeks fitting/validasi yang sama, dan aturan pemilihan epoch yang sama.
 
 Tunggu hingga muncul **Pengulangan BERT selesai**. Ringkasan `results/bert_seeds_validation.json` memuat skor validasi, epoch terpilih, serta lokasi artefak tiap seed, rata-rata ketiga skor, dan simpangan baku sampel. Setiap run tambahan menyimpan checkpoint sekitar 440 MB. Jika Colab terputus, ulangi **Run all**. Run tambahan yang sudah selesai akan digunakan kembali setelah pemeriksaan checksum.
+
+## Pemeriksaan seed SVM dan benchmark validasi CPU
+
+Gunakan laptop yang sama untuk kedua model. Dari folder Drive proyek, salin `models/svm_tuned_colab.joblib` dan folder pemenang `models/bert_seed42_lr5e-05/` ke `artifacts/models/` di repo. Folder BERT menyertakan checkpoint serta CSV prediksi validasi. Salin juga `results/svm_tuning_colab_predictions.csv` ke `artifacts/results/`. Siapkan data dengan skrip persiapan bila train resmi belum tersedia lokal.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-cpu.txt
+.\.venv\Scripts\python.exe scripts/07_check_svm_seeds.py
+.\.venv\Scripts\python.exe scripts/08_benchmark_validation.py
+```
+
+Skrip pertama memeriksa pilihan solver LinearSVC pada dimensi matriks fitting dan menghasilkan `artifacts/results/svm_seeds_validation.json`. Skrip kedua memverifikasi checksum artefak seed 42 dan prediksi acuan. Setelah 100 permintaan pemanasan per pipeline, kedua model memprediksi seluruh 2.000 teks validasi satu per satu dalam tiga putaran dengan urutan ID berpasangan. Setiap putaran memakai blok model terpisah dan posisi blok pertama bergantian. Timer mengukur praproses hingga label keluar. Identitas perangkat, thread efektif, ukuran artefak, median, dan p95 tercatat di `artifacts/validation_cpu/benchmark.json`. Observasi per ID ada di `observations.csv`. Keputusan model untuk FastAPI ada di `model_selection.json` pada folder yang sama.
+
+Gunakan `--output` dengan direktori baru saat mengulang benchmark, misalnya `--output artifacts/validation_cpu_repeat`. Hasil pembekuan yang dipakai untuk skripsi merujuk ke pengukuran yang ditautkan di logbook.

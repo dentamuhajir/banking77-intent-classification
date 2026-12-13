@@ -1,0 +1,38 @@
+{
+  "model": "bert",
+  "model_version": "bert-s42-0c271660418c",
+  "seed": 42,
+  "artifact": {
+    "path": "models/bert_seed42_lr5e-05/checkpoint",
+    "sha256": {
+      "config.json": "30da41e554502132bfb5ba5465e0f259a47dd670573c46414f00e0f2f207327a",
+      "model.safetensors": "0c271660418c0e16dbf274e5fb6eb8bb2a332de1610d35049db399af091fcef6",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "tokenizer.json": "79ea220416a57ca8acdf069d71875d5d2ddadef66021aeb6c120a7c546c04344",
+      "tokenizer_config.json": "1071891f831914618d066d6dbad054f6b655fa90fc77f7b9a1a9ad5ac0519a11",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "bytes": 439139573,
+    "epoch": 5,
+    "learning_rate": 5e-05,
+    "max_length": 128
+  },
+  "source_root": "Skripsi Banking77",
+  "split": "validation",
+  "data_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "label_mapping_sha256": "94ca0af24018a051195acb45ce6a214dc1b7a6bdbc73c176e2f979effb2f6e3f",
+  "split_sha256": "609612f252faf7af963e08178b449d046d93ea0c03dedf4c30136ee2d01d28f0",
+  "validation_macro_f1": {
+    "svm": 0.8860436122831523,
+    "bert": 0.9203399041477823
+  },
+  "absolute_tolerance": 0.005,
+  "delta_bert_minus_svm": 0.03429629186463001,
+  "median_latency_ms": {
+    "svm": 1.31355,
+    "bert": 117.44194999999999
+  },
+  "selection_criterion": "validation_macro_f1",
+  "benchmark_sha256": "9f0ff3b4d05ac209bb0fca9bde08be4b879bd27071707efd2b942199df25bb2c",
+  "frozen_at": "2026-12-13T18:09:42.458982+07:00"
+}
