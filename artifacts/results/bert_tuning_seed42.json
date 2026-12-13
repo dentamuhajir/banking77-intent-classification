@@ -1,0 +1,56 @@
+{
+  "config": {
+    "model": "google-bert/bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "seed": 42,
+    "split_seed": 42,
+    "split_sha256": "609612f252faf7af963e08178b449d046d93ea0c03dedf4c30136ee2d01d28f0",
+    "label_mapping_sha256": "94ca0af24018a051195acb45ce6a214dc1b7a6bdbc73c176e2f979effb2f6e3f",
+    "data_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+    "max_length": 128,
+    "batch_size": 16,
+    "max_epochs": 5,
+    "patience": 2,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "lr_schedule": "constant",
+    "truncation": {
+      "fitting": {
+        "rows": 8003,
+        "truncated": 0,
+        "fraction": 0.0
+      },
+      "validation": {
+        "rows": 2000,
+        "truncated": 0,
+        "fraction": 0.0
+      }
+    }
+  },
+  "runs": [
+    {
+      "learning_rate": 2e-05,
+      "best_epoch": 5,
+      "validation_macro_f1": 0.9155696915681893,
+      "reload_matches": 2000,
+      "directory": "models/bert_seed42_lr2e-05",
+      "report_sha256": "cec7d2f011aaae5abfa40085968356a7161ee6a8da9c5465323c150a65b95bb1"
+    },
+    {
+      "learning_rate": 5e-05,
+      "best_epoch": 5,
+      "validation_macro_f1": 0.9203399041477823,
+      "reload_matches": 2000,
+      "directory": "models/bert_seed42_lr5e-05",
+      "report_sha256": "15b6a8caee8905bc06f6fde187279047f89e685c0afda5b0eef6ca2fe73bc043"
+    }
+  ],
+  "winner": {
+    "learning_rate": 5e-05,
+    "best_epoch": 5,
+    "validation_macro_f1": 0.9203399041477823,
+    "reload_matches": 2000,
+    "directory": "models/bert_seed42_lr5e-05",
+    "report_sha256": "15b6a8caee8905bc06f6fde187279047f89e685c0afda5b0eef6ca2fe73bc043"
+  }
+}
