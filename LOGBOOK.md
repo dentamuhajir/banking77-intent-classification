@@ -102,3 +102,11 @@ Laptop AMD Ryzen 5 6600H menjalankan kedua model seed 42 pada CPU dengan satu th
 | 2028 | 1,424 | 2,544 | 120,345 | 206,691 |
 
 Median dari tiga median putaran adalah **1,314 ms untuk SVM** dan **117,442 ms untuk BERT** pada laptop ini. Selisih macro-F1 validasi seed 42 sebesar **+0,034296** untuk BERT melampaui toleransi 0,005. Sesuai aturan Bab 3, model prototipe dibekukan sebagai **bert-s42-0c271660418c**, checkpoint BERT epoch 5 dengan learning rate 5e-5. Evaluasi performa pada test resmi dijadwalkan setelah keputusan ini. Versi pustaka, ukuran model, dan ukuran tiap putaran tersedia di laporan. Observasi per pertanyaan tersimpan di Drive pada `Skripsi Banking77/results/validation_cpu/observations.csv`. [Benchmark CPU](artifacts/validation_cpu/benchmark.json) · [Keputusan dan identitas artefak](artifacts/validation_cpu/model_selection.json)
+
+## 19 Desember 2026 · Reproduksi audit kemiripan train–test sebelum evaluasi test
+
+Bab 3.2.2 draf 13 Desember menyebut 129 pasangan hampir identik, tetapi repo belum memuat skrip atau daftar ID-nya. `scripts/09_audit_near_duplicates.py` mereproduksi angka tersebut dari revisi PolyAI yang sama: setelah penyeragaman spasi dan casefold, himpunan token `\w+` dengan Jaccard ≥ 0,90 dan teks tidak identik menghasilkan **129 pasangan**, **116 baris test unik**, 124 baris train unik, dan **4 pasangan dengan label berbeda**. Angka ini cocok dengan naskah.
+
+Subset sensitivitas ditetapkan sebelum skor test dilihat: test resmi 3.080 baris, tanpa teks identik 3.073 baris, dan tanpa teks identik atau hampir identik 2.959 baris. Subset terakhir tetap memuat 77 kelas dengan 34–40 pertanyaan per kelas. Empat pasangan berbeda label, misalnya “Is my transfer pending?” (`pending_transfer`) dan “My transfer is pending.” (`balance_not_updated_after_bank_transfer`), dapat dibahas di Bab 4 sebagai contoh batas label yang berdekatan. [Laporan kemiripan](data/processed/near_duplicate_report.json)
+
+Skrip evaluasi test `scripts/10_evaluate_test.py` disiapkan untuk dijalankan di laptop dengan artefak dari Drive. Alur metrik, bootstrap, confusion matrix, dan pasangan tertukar sudah diuji dengan pipeline SVM yang dilatih ulang dan prediksi BERT tiruan. Hasil resmi menunggu eksekusi dengan checkpoint asli.
