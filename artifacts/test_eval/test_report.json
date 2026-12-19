@@ -1,0 +1,993 @@
+{
+  "subset": "test",
+  "data_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "rows": 3080,
+  "label_mapping_sha256": "94ca0af24018a051195acb45ce6a214dc1b7a6bdbc73c176e2f979effb2f6e3f",
+  "frozen_model_version": "bert-s42-0c271660418c",
+  "near_duplicate_report_sha256": "4e263c02d330b99a29fbffa00d5095c7acc6adadc42db1cbb0f0641ce82232f7",
+  "artifacts": {
+    "svm_s42": {
+      "path": "models/svm_tuned_colab.joblib",
+      "sha256": "9b8c82e1b945f2252893b21c409089596e80f2e53c3c148aa5fba142f704d6e2"
+    },
+    "bert_s42": {
+      "path": "models/bert_seed42_lr5e-05/checkpoint",
+      "sha256": {
+        "config.json": "30da41e554502132bfb5ba5465e0f259a47dd670573c46414f00e0f2f207327a",
+        "model.safetensors": "0c271660418c0e16dbf274e5fb6eb8bb2a332de1610d35049db399af091fcef6",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "79ea220416a57ca8acdf069d71875d5d2ddadef66021aeb6c120a7c546c04344",
+        "tokenizer_config.json": "1071891f831914618d066d6dbad054f6b655fa90fc77f7b9a1a9ad5ac0519a11",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      },
+      "epoch": 5,
+      "learning_rate": 5e-05
+    },
+    "bert_s13": {
+      "path": "models/bert_seed13_lr5e-05/checkpoint",
+      "sha256": {
+        "config.json": "30da41e554502132bfb5ba5465e0f259a47dd670573c46414f00e0f2f207327a",
+        "model.safetensors": "550bc1f8d00ecbd4c3336ac56b98cff3b88c7fefe0c71071038cc61ff929c6a2",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "79ea220416a57ca8acdf069d71875d5d2ddadef66021aeb6c120a7c546c04344",
+        "tokenizer_config.json": "1071891f831914618d066d6dbad054f6b655fa90fc77f7b9a1a9ad5ac0519a11",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      },
+      "epoch": 4,
+      "learning_rate": 5e-05
+    },
+    "bert_s2026": {
+      "path": "models/bert_seed2026_lr5e-05/checkpoint",
+      "sha256": {
+        "config.json": "30da41e554502132bfb5ba5465e0f259a47dd670573c46414f00e0f2f207327a",
+        "model.safetensors": "5ad9e35b6422746d631e567ae883452391cec56f9ba46b141061dc13054f56c1",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "79ea220416a57ca8acdf069d71875d5d2ddadef66021aeb6c120a7c546c04344",
+        "tokenizer_config.json": "1071891f831914618d066d6dbad054f6b655fa90fc77f7b9a1a9ad5ac0519a11",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      },
+      "epoch": 4,
+      "learning_rate": 5e-05
+    }
+  },
+  "bert_truncated_test_rows": {
+    "bert_s42": 0,
+    "bert_s13": 0,
+    "bert_s2026": 0
+  },
+  "batch_size_bert": 32,
+  "metrics": {
+    "official": {
+      "svm_s42": {
+        "rows": 3080,
+        "accuracy": 0.8831168831168831,
+        "macro_precision": 0.8870042512277008,
+        "macro_recall": 0.883116883116883,
+        "macro_f1": 0.8832195446600796
+      },
+      "bert_s42": {
+        "rows": 3080,
+        "accuracy": 0.9168831168831169,
+        "macro_precision": 0.9216269659694165,
+        "macro_recall": 0.916883116883117,
+        "macro_f1": 0.9169110557425374
+      },
+      "bert_s13": {
+        "rows": 3080,
+        "accuracy": 0.9165584415584416,
+        "macro_precision": 0.9203572707407793,
+        "macro_recall": 0.9165584415584416,
+        "macro_f1": 0.916513938097666
+      },
+      "bert_s2026": {
+        "rows": 3080,
+        "accuracy": 0.9172077922077922,
+        "macro_precision": 0.9221891922889173,
+        "macro_recall": 0.9172077922077922,
+        "macro_f1": 0.9169946578291754
+      }
+    },
+    "without_exact": {
+      "svm_s42": {
+        "rows": 3073,
+        "accuracy": 0.8828506345590628,
+        "macro_precision": 0.8867547683005579,
+        "macro_recall": 0.8828141157088524,
+        "macro_f1": 0.8829389650966425
+      },
+      "bert_s42": {
+        "rows": 3073,
+        "accuracy": 0.9166937845753336,
+        "macro_precision": 0.9214672731882483,
+        "macro_recall": 0.916715302241618,
+        "macro_f1": 0.9167441145797234
+      },
+      "bert_s13": {
+        "rows": 3073,
+        "accuracy": 0.916368369671331,
+        "macro_precision": 0.9202038111321409,
+        "macro_recall": 0.9163897506002768,
+        "macro_f1": 0.9163466755556018
+      },
+      "bert_s2026": {
+        "rows": 3073,
+        "accuracy": 0.9170191994793362,
+        "macro_precision": 0.922005068544969,
+        "macro_recall": 0.9170391012496276,
+        "macro_f1": 0.916815855279669
+      }
+    },
+    "without_exact_or_near": {
+      "svm_s42": {
+        "rows": 2959,
+        "accuracy": 0.8796890841500506,
+        "macro_precision": 0.8833908551841344,
+        "macro_recall": 0.8796657295551589,
+        "macro_f1": 0.8795026944484102
+      },
+      "bert_s42": {
+        "rows": 2959,
+        "accuracy": 0.914160189253126,
+        "macro_precision": 0.9192714350436749,
+        "macro_recall": 0.9137734004164788,
+        "macro_f1": 0.9138458495290861
+      },
+      "bert_s13": {
+        "rows": 2959,
+        "accuracy": 0.9144981412639405,
+        "macro_precision": 0.9184544448231348,
+        "macro_recall": 0.9147748493502585,
+        "macro_f1": 0.9145241476740884
+      },
+      "bert_s2026": {
+        "rows": 2959,
+        "accuracy": 0.9144981412639405,
+        "macro_precision": 0.9196313578067263,
+        "macro_recall": 0.9142595400888192,
+        "macro_f1": 0.9140172709766056
+      }
+    }
+  },
+  "subset_rows": {
+    "official": 3080,
+    "without_exact": 3073,
+    "without_exact_or_near": 2959
+  },
+  "bert_seed_macro_f1": {
+    "official": {
+      "per_seed": {
+        "42": 0.9169110557425374,
+        "13": 0.916513938097666,
+        "2026": 0.9169946578291754
+      },
+      "mean": 0.9168065505564597,
+      "sample_sd": 0.0002568343152763804
+    },
+    "without_exact": {
+      "per_seed": {
+        "42": 0.9167441145797234,
+        "13": 0.9163466755556018,
+        "2026": 0.916815855279669
+      },
+      "mean": 0.9166355484716647,
+      "sample_sd": 0.0002527298028195407
+    },
+    "without_exact_or_near": {
+      "per_seed": {
+        "42": 0.9138458495290861,
+        "13": 0.9145241476740884,
+        "2026": 0.9140172709766056
+      },
+      "mean": 0.91412908939326,
+      "sample_sd": 0.0003527032918838803
+    }
+  },
+  "paired_bootstrap_bert_s42_minus_svm_s42": {
+    "replicates": 2000,
+    "seed": 2026,
+    "stratified_by_class": true,
+    "observed_delta": 0.033691511082457826,
+    "ci95_low": 0.023649728816762625,
+    "ci95_high": 0.04454730568423514,
+    "share_positive": 1.0
+  },
+  "confused_pairs": {
+    "svm_s42": [
+      {
+        "intent_a": "unable_to_verify_identity",
+        "intent_b": "verify_my_identity",
+        "total": 9,
+        "a_to_b": 5,
+        "b_to_a": 4,
+        "examples": [
+          {
+            "test_id": 1200,
+            "reference": "unable_to_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "I cannot verify my identity"
+          },
+          {
+            "test_id": 1220,
+            "reference": "unable_to_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "I can't verify my identity."
+          },
+          {
+            "test_id": 1225,
+            "reference": "unable_to_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "What do i need to verify my id?"
+          },
+          {
+            "test_id": 3004,
+            "reference": "verify_my_identity",
+            "prediction": "unable_to_verify_identity",
+            "text": "What is needed to prove my identity?"
+          },
+          {
+            "test_id": 3013,
+            "reference": "verify_my_identity",
+            "prediction": "unable_to_verify_identity",
+            "text": "I need some help with identity verification."
+          },
+          {
+            "test_id": 3018,
+            "reference": "verify_my_identity",
+            "prediction": "unable_to_verify_identity",
+            "text": "What should I do to verify my identity?"
+          }
+        ]
+      },
+      {
+        "intent_a": "top_up_failed",
+        "intent_b": "top_up_reverted",
+        "total": 8,
+        "a_to_b": 4,
+        "b_to_a": 4,
+        "examples": [
+          {
+            "test_id": 2649,
+            "reference": "top_up_failed",
+            "prediction": "top_up_reverted",
+            "text": "Why didn`t my topup go through?"
+          },
+          {
+            "test_id": 2655,
+            "reference": "top_up_failed",
+            "prediction": "top_up_reverted",
+            "text": "Why did my top up not work?"
+          },
+          {
+            "test_id": 2656,
+            "reference": "top_up_failed",
+            "prediction": "top_up_reverted",
+            "text": "Why was my top-up unsuccessful?"
+          },
+          {
+            "test_id": 1003,
+            "reference": "top_up_reverted",
+            "prediction": "top_up_failed",
+            "text": "My top-up showed as complete, but it's no longer there! What's going on here?"
+          },
+          {
+            "test_id": 1006,
+            "reference": "top_up_reverted",
+            "prediction": "top_up_failed",
+            "text": "The app wouldn't accept my top up."
+          },
+          {
+            "test_id": 1008,
+            "reference": "top_up_reverted",
+            "prediction": "top_up_failed",
+            "text": "I believe my money did not go through with my top up, was there a problem on your end?"
+          }
+        ]
+      },
+      {
+        "intent_a": "verify_my_identity",
+        "intent_b": "why_verify_identity",
+        "total": 8,
+        "a_to_b": 3,
+        "b_to_a": 5,
+        "examples": [
+          {
+            "test_id": 3005,
+            "reference": "verify_my_identity",
+            "prediction": "why_verify_identity",
+            "text": "What do you need for my identity check?"
+          },
+          {
+            "test_id": 3012,
+            "reference": "verify_my_identity",
+            "prediction": "why_verify_identity",
+            "text": "I need to verify my identity"
+          },
+          {
+            "test_id": 3035,
+            "reference": "verify_my_identity",
+            "prediction": "why_verify_identity",
+            "text": "Is there any way to verify who I am?"
+          },
+          {
+            "test_id": 1161,
+            "reference": "why_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "I'd rather not verify my identity."
+          },
+          {
+            "test_id": 1187,
+            "reference": "why_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "I won't verify my identity."
+          },
+          {
+            "test_id": 1189,
+            "reference": "why_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "I do not wish to verify my identity."
+          }
+        ]
+      },
+      {
+        "intent_a": "card_payment_wrong_exchange_rate",
+        "intent_b": "wrong_exchange_rate_for_cash_withdrawal",
+        "total": 7,
+        "a_to_b": 3,
+        "b_to_a": 4,
+        "examples": [
+          {
+            "test_id": 123,
+            "reference": "card_payment_wrong_exchange_rate",
+            "prediction": "wrong_exchange_rate_for_cash_withdrawal",
+            "text": "The exchange rate was wrong when I bought something outside the country."
+          },
+          {
+            "test_id": 145,
+            "reference": "card_payment_wrong_exchange_rate",
+            "prediction": "wrong_exchange_rate_for_cash_withdrawal",
+            "text": "The exchange rate seems off on this transaction"
+          },
+          {
+            "test_id": 156,
+            "reference": "card_payment_wrong_exchange_rate",
+            "prediction": "wrong_exchange_rate_for_cash_withdrawal",
+            "text": "How can I check the exchange rate applied to my transaction?"
+          },
+          {
+            "test_id": 2563,
+            "reference": "wrong_exchange_rate_for_cash_withdrawal",
+            "prediction": "card_payment_wrong_exchange_rate",
+            "text": "Can you look to make sure the exchange rate is correct"
+          },
+          {
+            "test_id": 2568,
+            "reference": "wrong_exchange_rate_for_cash_withdrawal",
+            "prediction": "card_payment_wrong_exchange_rate",
+            "text": "Why is the exchange rate wrong for my international withdrawal?"
+          },
+          {
+            "test_id": 2581,
+            "reference": "wrong_exchange_rate_for_cash_withdrawal",
+            "prediction": "card_payment_wrong_exchange_rate",
+            "text": "I feel like too much money was taken during my currency exchange."
+          }
+        ]
+      },
+      {
+        "intent_a": "disposable_card_limits",
+        "intent_b": "get_disposable_virtual_card",
+        "total": 7,
+        "a_to_b": 4,
+        "b_to_a": 3,
+        "examples": [
+          {
+            "test_id": 1394,
+            "reference": "disposable_card_limits",
+            "prediction": "get_disposable_virtual_card",
+            "text": "What can I use a virtual disposable card for?"
+          },
+          {
+            "test_id": 1395,
+            "reference": "disposable_card_limits",
+            "prediction": "get_disposable_virtual_card",
+            "text": "Do you know what the restriction of the disposable cards are?"
+          },
+          {
+            "test_id": 1396,
+            "reference": "disposable_card_limits",
+            "prediction": "get_disposable_virtual_card",
+            "text": "What are the limits for disposable virtual cards?"
+          },
+          {
+            "test_id": 2610,
+            "reference": "get_disposable_virtual_card",
+            "prediction": "disposable_card_limits",
+            "text": "Can you explain the disposable cards to me?"
+          },
+          {
+            "test_id": 2616,
+            "reference": "get_disposable_virtual_card",
+            "prediction": "disposable_card_limits",
+            "text": "Can you explain disposable cards?"
+          },
+          {
+            "test_id": 2637,
+            "reference": "get_disposable_virtual_card",
+            "prediction": "disposable_card_limits",
+            "text": "how many transactions can i make with a disposable card"
+          }
+        ]
+      },
+      {
+        "intent_a": "balance_not_updated_after_bank_transfer",
+        "intent_b": "transfer_not_received_by_recipient",
+        "total": 6,
+        "a_to_b": 3,
+        "b_to_a": 3,
+        "examples": [
+          {
+            "test_id": 2694,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "I made an out of country transfer and it hasn't went through yet."
+          },
+          {
+            "test_id": 2701,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "I transferred some money but it is yet to arrive."
+          },
+          {
+            "test_id": 2715,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "Where is my money? I transfered it and it isn't in my account."
+          },
+          {
+            "test_id": 849,
+            "reference": "transfer_not_received_by_recipient",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "how long do money transfers take?"
+          },
+          {
+            "test_id": 851,
+            "reference": "transfer_not_received_by_recipient",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "Where is the transfer I started?"
+          },
+          {
+            "test_id": 863,
+            "reference": "transfer_not_received_by_recipient",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "I transferred some money but the receiver can't pick it up for some reason."
+          }
+        ]
+      },
+      {
+        "intent_a": "get_physical_card",
+        "intent_b": "pin_blocked",
+        "total": 6,
+        "a_to_b": 3,
+        "b_to_a": 3,
+        "examples": [
+          {
+            "test_id": 1245,
+            "reference": "get_physical_card",
+            "prediction": "pin_blocked",
+            "text": "How do I set-up my PIN for the new card?"
+          },
+          {
+            "test_id": 1269,
+            "reference": "get_physical_card",
+            "prediction": "pin_blocked",
+            "text": "I need my PIN"
+          },
+          {
+            "test_id": 1279,
+            "reference": "get_physical_card",
+            "prediction": "pin_blocked",
+            "text": "where can user find pin?"
+          },
+          {
+            "test_id": 521,
+            "reference": "pin_blocked",
+            "prediction": "get_physical_card",
+            "text": "Where can I view my PIN?"
+          },
+          {
+            "test_id": 522,
+            "reference": "pin_blocked",
+            "prediction": "get_physical_card",
+            "text": "Will you reinstate my PIN?"
+          },
+          {
+            "test_id": 556,
+            "reference": "pin_blocked",
+            "prediction": "get_physical_card",
+            "text": "How can I unlock the pin?"
+          }
+        ]
+      },
+      {
+        "intent_a": "balance_not_updated_after_bank_transfer",
+        "intent_b": "pending_transfer",
+        "total": 5,
+        "a_to_b": 2,
+        "b_to_a": 3,
+        "examples": [
+          {
+            "test_id": 2708,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "pending_transfer",
+            "text": "How long until my transfer will be available to me"
+          },
+          {
+            "test_id": 2711,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "pending_transfer",
+            "text": "My transfer is pending."
+          },
+          {
+            "test_id": 1857,
+            "reference": "pending_transfer",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "How long do transfer pend for?"
+          },
+          {
+            "test_id": 1867,
+            "reference": "pending_transfer",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "Someone transferred money to me and it doesn't show"
+          },
+          {
+            "test_id": 1874,
+            "reference": "pending_transfer",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "Why is a money transfer not showing?"
+          }
+        ]
+      },
+      {
+        "intent_a": "balance_not_updated_after_bank_transfer",
+        "intent_b": "transfer_timing",
+        "total": 5,
+        "a_to_b": 2,
+        "b_to_a": 3,
+        "examples": [
+          {
+            "test_id": 2687,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_timing",
+            "text": "When will my transfer be available in my account."
+          },
+          {
+            "test_id": 2713,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_timing",
+            "text": "Where is my transfer from [country]?"
+          },
+          {
+            "test_id": 2048,
+            "reference": "transfer_timing",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "how long dies it take for transfers to reflect on my balance"
+          },
+          {
+            "test_id": 2052,
+            "reference": "transfer_timing",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "When should I expect to see my transfer hit my account?"
+          },
+          {
+            "test_id": 2055,
+            "reference": "transfer_timing",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "When does the money get transferred to my account"
+          }
+        ]
+      },
+      {
+        "intent_a": "card_acceptance",
+        "intent_b": "card_not_working",
+        "total": 5,
+        "a_to_b": 4,
+        "b_to_a": 1,
+        "examples": [
+          {
+            "test_id": 979,
+            "reference": "card_acceptance",
+            "prediction": "card_not_working",
+            "text": "I am traveling to Germany, Will I be able to use my card there?"
+          },
+          {
+            "test_id": 988,
+            "reference": "card_acceptance",
+            "prediction": "card_not_working",
+            "text": "Where should my card work?"
+          },
+          {
+            "test_id": 991,
+            "reference": "card_acceptance",
+            "prediction": "card_not_working",
+            "text": "Can I make online purchases with my card?"
+          },
+          {
+            "test_id": 387,
+            "reference": "card_not_working",
+            "prediction": "card_acceptance",
+            "text": "I can't use my card."
+          }
+        ]
+      }
+    ],
+    "bert_s42": [
+      {
+        "intent_a": "card_arrival",
+        "intent_b": "card_delivery_estimate",
+        "total": 10,
+        "a_to_b": 5,
+        "b_to_a": 5,
+        "examples": [
+          {
+            "test_id": 3,
+            "reference": "card_arrival",
+            "prediction": "card_delivery_estimate",
+            "text": "Is there a way to know when my card will arrive?"
+          },
+          {
+            "test_id": 5,
+            "reference": "card_arrival",
+            "prediction": "card_delivery_estimate",
+            "text": "When will I get my card?"
+          },
+          {
+            "test_id": 11,
+            "reference": "card_arrival",
+            "prediction": "card_delivery_estimate",
+            "text": "How long does a card delivery take?"
+          },
+          {
+            "test_id": 281,
+            "reference": "card_delivery_estimate",
+            "prediction": "card_arrival",
+            "text": "my card was not in the mail again can you advise?"
+          },
+          {
+            "test_id": 284,
+            "reference": "card_delivery_estimate",
+            "prediction": "card_arrival",
+            "text": "I'm just wondering when my card will get here."
+          },
+          {
+            "test_id": 308,
+            "reference": "card_delivery_estimate",
+            "prediction": "card_arrival",
+            "text": "Can I get my card expedited?"
+          }
+        ]
+      },
+      {
+        "intent_a": "pending_transfer",
+        "intent_b": "transfer_not_received_by_recipient",
+        "total": 9,
+        "a_to_b": 8,
+        "b_to_a": 1,
+        "examples": [
+          {
+            "test_id": 1842,
+            "reference": "pending_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "Why is my transfer not done yet?"
+          },
+          {
+            "test_id": 1855,
+            "reference": "pending_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "I transferred money yesterday, but it still isn't available?"
+          },
+          {
+            "test_id": 1858,
+            "reference": "pending_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "Why hasn't my transfer gone through yet?"
+          },
+          {
+            "test_id": 849,
+            "reference": "transfer_not_received_by_recipient",
+            "prediction": "pending_transfer",
+            "text": "how long do money transfers take?"
+          }
+        ]
+      },
+      {
+        "intent_a": "top_up_failed",
+        "intent_b": "top_up_reverted",
+        "total": 9,
+        "a_to_b": 7,
+        "b_to_a": 2,
+        "examples": [
+          {
+            "test_id": 2642,
+            "reference": "top_up_failed",
+            "prediction": "top_up_reverted",
+            "text": "I have a top up that didn't go through.  Why?"
+          },
+          {
+            "test_id": 2649,
+            "reference": "top_up_failed",
+            "prediction": "top_up_reverted",
+            "text": "Why didn`t my topup go through?"
+          },
+          {
+            "test_id": 2653,
+            "reference": "top_up_failed",
+            "prediction": "top_up_reverted",
+            "text": "Why would my topup not go through?"
+          },
+          {
+            "test_id": 1006,
+            "reference": "top_up_reverted",
+            "prediction": "top_up_failed",
+            "text": "The app wouldn't accept my top up."
+          },
+          {
+            "test_id": 1008,
+            "reference": "top_up_reverted",
+            "prediction": "top_up_failed",
+            "text": "I believe my money did not go through with my top up, was there a problem on your end?"
+          }
+        ]
+      },
+      {
+        "intent_a": "verify_my_identity",
+        "intent_b": "why_verify_identity",
+        "total": 7,
+        "a_to_b": 1,
+        "b_to_a": 6,
+        "examples": [
+          {
+            "test_id": 3024,
+            "reference": "verify_my_identity",
+            "prediction": "why_verify_identity",
+            "text": "do the details of my profile have to match my documents"
+          },
+          {
+            "test_id": 1166,
+            "reference": "why_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "Do I have to do the identity check?"
+          },
+          {
+            "test_id": 1174,
+            "reference": "why_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "What is the purpose for the identity check"
+          },
+          {
+            "test_id": 1176,
+            "reference": "why_verify_identity",
+            "prediction": "verify_my_identity",
+            "text": "What is the point of an identity check?"
+          }
+        ]
+      },
+      {
+        "intent_a": "balance_not_updated_after_bank_transfer",
+        "intent_b": "transfer_timing",
+        "total": 6,
+        "a_to_b": 4,
+        "b_to_a": 2,
+        "examples": [
+          {
+            "test_id": 2685,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_timing",
+            "text": "How long does it take for an international transfer into my account?"
+          },
+          {
+            "test_id": 2687,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_timing",
+            "text": "When will my transfer be available in my account."
+          },
+          {
+            "test_id": 2708,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_timing",
+            "text": "How long until my transfer will be available to me"
+          },
+          {
+            "test_id": 2048,
+            "reference": "transfer_timing",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "how long dies it take for transfers to reflect on my balance"
+          },
+          {
+            "test_id": 2069,
+            "reference": "transfer_timing",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "How long does a funds transfer take from one back to another?"
+          }
+        ]
+      },
+      {
+        "intent_a": "disposable_card_limits",
+        "intent_b": "get_disposable_virtual_card",
+        "total": 6,
+        "a_to_b": 5,
+        "b_to_a": 1,
+        "examples": [
+          {
+            "test_id": 1386,
+            "reference": "disposable_card_limits",
+            "prediction": "get_disposable_virtual_card",
+            "text": "Can you explain the virtual cards limit?"
+          },
+          {
+            "test_id": 1387,
+            "reference": "disposable_card_limits",
+            "prediction": "get_disposable_virtual_card",
+            "text": "How many disposable virtual cards can I have?"
+          },
+          {
+            "test_id": 1389,
+            "reference": "disposable_card_limits",
+            "prediction": "get_disposable_virtual_card",
+            "text": "Are there any hindrances to using a disposable virtual card?"
+          },
+          {
+            "test_id": 2637,
+            "reference": "get_disposable_virtual_card",
+            "prediction": "disposable_card_limits",
+            "text": "how many transactions can i make with a disposable card"
+          }
+        ]
+      },
+      {
+        "intent_a": "exchange_via_app",
+        "intent_b": "fiat_currency_support",
+        "total": 5,
+        "a_to_b": 2,
+        "b_to_a": 3,
+        "examples": [
+          {
+            "test_id": 428,
+            "reference": "exchange_via_app",
+            "prediction": "fiat_currency_support",
+            "text": "What currency's can i exchange for?"
+          },
+          {
+            "test_id": 434,
+            "reference": "exchange_via_app",
+            "prediction": "fiat_currency_support",
+            "text": "Can I change my currency from USD to EUR?"
+          },
+          {
+            "test_id": 254,
+            "reference": "fiat_currency_support",
+            "prediction": "exchange_via_app",
+            "text": "Do you offer additional currency options?"
+          },
+          {
+            "test_id": 264,
+            "reference": "fiat_currency_support",
+            "prediction": "exchange_via_app",
+            "text": "Am I able to exchange currencies?"
+          },
+          {
+            "test_id": 271,
+            "reference": "fiat_currency_support",
+            "prediction": "exchange_via_app",
+            "text": "Can I exchange currencies?"
+          }
+        ]
+      },
+      {
+        "intent_a": "Refund_not_showing_up",
+        "intent_b": "reverted_card_payment?",
+        "total": 4,
+        "a_to_b": 4,
+        "b_to_a": 0,
+        "examples": [
+          {
+            "test_id": 1763,
+            "reference": "Refund_not_showing_up",
+            "prediction": "reverted_card_payment?",
+            "text": "I was supposed to get a purchase refunded but I don't see the money in my account"
+          },
+          {
+            "test_id": 1775,
+            "reference": "Refund_not_showing_up",
+            "prediction": "reverted_card_payment?",
+            "text": "I bought something and returned it and the money from the return isn't in my account."
+          },
+          {
+            "test_id": 1792,
+            "reference": "Refund_not_showing_up",
+            "prediction": "reverted_card_payment?",
+            "text": "It's been a week and I have done everything that I was asked to do and still nothing. I have contacted the seller and have not gotten a response. Please understand my frustration and put the money back in my account."
+          }
+        ]
+      },
+      {
+        "intent_a": "balance_not_updated_after_bank_transfer",
+        "intent_b": "transfer_not_received_by_recipient",
+        "total": 4,
+        "a_to_b": 3,
+        "b_to_a": 1,
+        "examples": [
+          {
+            "test_id": 2690,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "I transferred some money but I think it has gotten lost somewhere."
+          },
+          {
+            "test_id": 2694,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "I made an out of country transfer and it hasn't went through yet."
+          },
+          {
+            "test_id": 2701,
+            "reference": "balance_not_updated_after_bank_transfer",
+            "prediction": "transfer_not_received_by_recipient",
+            "text": "I transferred some money but it is yet to arrive."
+          },
+          {
+            "test_id": 873,
+            "reference": "transfer_not_received_by_recipient",
+            "prediction": "balance_not_updated_after_bank_transfer",
+            "text": "When will my funds transfer?"
+          }
+        ]
+      },
+      {
+        "intent_a": "card_payment_not_recognised",
+        "intent_b": "compromised_card",
+        "total": 4,
+        "a_to_b": 2,
+        "b_to_a": 2,
+        "examples": [
+          {
+            "test_id": 1096,
+            "reference": "card_payment_not_recognised",
+            "prediction": "compromised_card",
+            "text": "Can you freeze my account?  I just saw there are transactions on my account that I don't recognize.  How can I fix this?"
+          },
+          {
+            "test_id": 1103,
+            "reference": "card_payment_not_recognised",
+            "prediction": "compromised_card",
+            "text": "What should I do to get transactions off of my account if I didn't make them?  My card must have been compromised and I need to freeze it asap!"
+          },
+          {
+            "test_id": 1407,
+            "reference": "compromised_card",
+            "prediction": "card_payment_not_recognised",
+            "text": "Can you freeze my card because someone used it while I was out of town. I did not make these purchases."
+          },
+          {
+            "test_id": 1419,
+            "reference": "compromised_card",
+            "prediction": "card_payment_not_recognised",
+            "text": "I see random purchases to my account, was it hacked?"
+          }
+        ]
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.11.0",
+    "os": "Windows-10-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1"
+    }
+  },
+  "predictions_sha256": "2cdaa6b47a195c1d40477e386fcff4c00e90508cc0c4ae39c36ddd2f0491d563",
+  "finished": "2026-12-19T15:32:14.306934+07:00"
+}

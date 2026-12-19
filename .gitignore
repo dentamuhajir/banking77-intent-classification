@@ -11,3 +11,5 @@ artifacts/validation_cpu/observations.csv
 *.joblib
 *.safetensors
 artifacts/test_eval*/predictions.csv
+artifacts/test_cpu*/observations.csv
+backend/data/

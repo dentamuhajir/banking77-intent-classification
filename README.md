@@ -135,3 +135,35 @@ Skrip memeriksa checksum test, pemetaan label, pipeline SVM, dan keenam berkas t
 | `predictions.csv` | Prediksi keempat model per ID test. Berkas ini disimpan di Drive `results/test_eval/`, checksum-nya dicatat di laporan |
 
 Evaluasi BERT memakai batch 32 tanpa gradien di CPU, sekitar beberapa menit per seed. Waktu inferensi pada test diukur terpisah dengan benchmark satu input.
+
+## Latency satu input pada test resmi
+
+Jalankan setelah evaluasi test selesai, di laptop dan lingkungan yang sama dengan benchmark validasi. Tutup aplikasi berat dan gunakan charger agar CPU tidak diturunkan kecepatannya.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/11_benchmark_test.py
+```
+
+Prosedurnya sama dengan Bab 3.4.2: satu thread, batch 1, 100 pemanasan dari fitting, lalu tiga putaran atas 3.080 pertanyaan test dengan seed urutan 2026, 2027, dan 2028. Urutan blok model bergantian tiap putaran. Setiap label dicocokkan dengan `artifacts/test_eval/predictions.csv`, dan skrip berhenti bila ada yang berbeda. Ringkasan median, p95 per putaran, median dari tiga median, ukuran artefak, dan lingkungan tersimpan di `artifacts/test_cpu/benchmark.json`. Observasi per ID ada di `observations.csv`, yang disimpan di Drive `results/test_cpu/`. Durasinya sekitar 40–60 menit karena BERT memproses 9.240 permintaan.
+
+## Backend FastAPI dan riwayat SQLite
+
+Backend memuat model yang dibekukan di `artifacts/validation_cpu/model_selection.json`, yaitu `bert-s42-0c271660418c`, satu kali saat server mulai. Sebelum dipakai, checksum keenam berkas checkpoint dicocokkan dengan keputusan itu. Prediksi memakai fungsi `scripts/inference.py` yang sama dengan benchmark. Siapkan `artifacts/models/bert_seed42_lr5e-05/checkpoint/` seperti pada bagian evaluasi test.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+cd backend
+..\.venv\Scripts\python.exe -m pytest -q
+..\.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --port 8000
+```
+
+Buka `http://127.0.0.1:8000/docs` untuk mencoba endpoint dari browser.
+
+| Endpoint | Fungsi |
+|---|---|
+| `GET /health` | `ready` beserta versi model, atau HTTP 503 `not_ready` beserta alasan bila artefak tidak ada atau checksum berbeda |
+| `POST /api/v1/classify` | Body `{"text": "..."}` dengan panjang 1–2.000 karakter setelah spasi di tepi dihapus. Mengembalikan `prediction_id`, `intent`, `model_version`, dan `pipeline_latency_ms` (waktu prediksi model saja), lalu menyimpan satu baris riwayat. Input tidak valid ditolak dengan HTTP 422 dan tidak disimpan. Bila model belum siap, responsnya HTTP 503 |
+| `GET /api/v1/predictions?limit=20&offset=0` | Riwayat terbaru lebih dulu, `limit` 1–100 |
+| `GET /api/v1/model/metrics` | Keputusan model, benchmark validasi, evaluasi test, dan benchmark test. Bagian yang berkasnya belum ada bernilai `null` |
+
+Riwayat tersimpan di `backend/data/predictions.db` dan tidak masuk Git. Tes otomatis di `backend/tests/` memakai prediktor tiruan, sehingga dapat dijalankan tanpa checkpoint. Tes ini mencakup skenario Tabel 3.4 yang tidak bergantung pada model: input kosong, batas 2.000/2.001 karakter, karakter khusus, input non-Inggris dan luar domain, model belum siap, paginasi riwayat, riwayat setelah server dimulai ulang, dan halaman metrik. Uvicorn berjalan dengan satu worker. PyTorch memakai jumlah thread bawaan, yang dicatat saat mengukur latency API.
