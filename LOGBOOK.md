@@ -110,3 +110,22 @@ Bab 3.2.2 draf 13 Desember menyebut 129 pasangan hampir identik, tetapi repo bel
 Subset sensitivitas ditetapkan sebelum skor test dilihat: test resmi 3.080 baris, tanpa teks identik 3.073 baris, dan tanpa teks identik atau hampir identik 2.959 baris. Subset terakhir tetap memuat 77 kelas dengan 34–40 pertanyaan per kelas. Empat pasangan berbeda label, misalnya “Is my transfer pending?” (`pending_transfer`) dan “My transfer is pending.” (`balance_not_updated_after_bank_transfer`), dapat dibahas di Bab 4 sebagai contoh batas label yang berdekatan. [Laporan kemiripan](data/processed/near_duplicate_report.json)
 
 Skrip evaluasi test `scripts/10_evaluate_test.py` disiapkan untuk dijalankan di laptop dengan artefak dari Drive. Alur metrik, bootstrap, confusion matrix, dan pasangan tertukar sudah diuji dengan pipeline SVM yang dilatih ulang dan prediksi BERT tiruan. Hasil resmi menunggu eksekusi dengan checkpoint asli.
+
+## 19 Desember 2026 · Evaluasi test resmi kedua model
+
+Evaluasi dijalankan di laptop (Windows, Python 3.11.0, PyTorch 2.6.0, Transformers 4.57.6, scikit-learn 1.6.1) setelah model dibekukan pada 13 Desember sebagai `bert-s42-0c271660418c`. Audit kemiripan diulang di laptop dan hasilnya sama: 129 pasangan, 116 baris test, dan 4 pasangan beda label. Seluruh checksum test, pemetaan label, pipeline SVM, dan keempat checkpoint cocok dengan laporan. Tidak ada teks test yang terpotong pada batas 128 token.
+
+| Model | Accuracy | Macro-P | Macro-R | Macro-F1 |
+|---|---:|---:|---:|---:|
+| TF-IDF–SVM seed 42 | 0,883117 | 0,887004 | 0,883117 | **0,883220** |
+| BERT seed 42 (model web) | 0,916883 | 0,921627 | 0,916883 | **0,916911** |
+| BERT seed 13 | 0,916558 | 0,920357 | 0,916558 | 0,916514 |
+| BERT seed 2026 | 0,917208 | 0,922189 | 0,917208 | 0,916995 |
+
+Selisih macro-F1 BERT − SVM pada seed 42 adalah **+0,033692**. Interval persentil 95% dari 2.000 bootstrap berpasangan berstrata kelas (seed 2026) adalah **[+0,023650; +0,044547]**, dan seluruh replikasi bernilai positif. Interval tidak mencakup nol, sehingga hasil ini mendukung arah H1. Macro-F1 test BERT tiga seed rata-rata 0,916807 dengan simpangan baku sampel 0,000257, lebih sempit dibanding validasi (0,003823).
+
+Analisis sensitivitas tidak mengubah urutan model. Tanpa 7 teks identik (3.073 baris), macro-F1 SVM 0,882939 dan BERT s42 0,916744. Tanpa teks identik maupun hampir identik (2.959 baris), macro-F1 SVM 0,879503 dan BERT s42 0,913846. Selisihnya tetap sekitar 0,034.
+
+Per kelas, BERT lebih tinggi pada 60 intent, lebih rendah pada 14, dan sama pada 3. F1 terendah SVM ada pada `top_up_failed` (0,725) dan `pending_transfer` (0,727). F1 terendah BERT ada pada `pending_transfer` (0,771) dan `top_up_failed` (0,795). Penurunan terbesar BERT terhadap SVM terjadi pada `reverted_card_payment?` (−0,114). Pasangan yang paling sering tertukar pada BERT adalah `card_arrival`–`card_delivery_estimate` (10 kasus, 5 per arah), yaitu contoh latar belakang Bab 1. Pada SVM, pasangan teratas adalah `unable_to_verify_identity`–`verify_my_identity` (9 kasus). Pasangan `top_up_failed`–`top_up_reverted` dan transfer (`pending_transfer`, `balance_not_updated_after_bank_transfer`, `transfer_not_received_by_recipient`, `transfer_timing`) sering tertukar pada kedua model.
+
+Ringkasan, metrik per kelas, dan confusion matrix tersimpan di repo pada `artifacts/test_eval/`. `predictions.csv` (SHA-256 `2cdaa6b47a195c1d40477e386fcff4c00e90508cc0c4ae39c36ddd2f0491d563`) disimpan di Drive `results/test_eval/`. [Laporan test](artifacts/test_eval/test_report.json) · [Per kelas](artifacts/test_eval/per_class.csv)
