@@ -108,3 +108,30 @@ Gunakan laptop yang sama untuk kedua model. Dari folder Drive proyek, salin `mod
 Skrip pertama memeriksa pilihan solver LinearSVC pada dimensi matriks fitting dan menghasilkan `artifacts/results/svm_seeds_validation.json`. Skrip kedua memverifikasi checksum artefak seed 42 dan prediksi acuan. Setelah 100 permintaan pemanasan per pipeline, kedua model memprediksi seluruh 2.000 teks validasi satu per satu dalam tiga putaran dengan urutan ID berpasangan. Setiap putaran memakai blok model terpisah dan posisi blok pertama bergantian. Timer mengukur praproses hingga label keluar. Identitas perangkat, thread efektif, ukuran artefak, median, dan p95 tercatat di `artifacts/validation_cpu/benchmark.json`. Observasi per ID ada di `observations.csv`. Keputusan model untuk FastAPI ada di `model_selection.json` pada folder yang sama.
 
 Gunakan `--output` dengan direktori baru saat mengulang benchmark, misalnya `--output artifacts/validation_cpu_repeat`. Hasil pembekuan yang dipakai untuk skripsi merujuk ke pengukuran yang ditautkan di logbook.
+
+## Audit kemiripan train–test dan evaluasi test resmi
+
+Jalankan audit kemiripan **sebelum** evaluasi test agar daftar ID pengecualian untuk analisis sensitivitas sudah tetap sebelum skor test terlihat. Skrip hanya memerlukan `train.csv` dan `test.csv` dari skrip persiapan.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/09_audit_near_duplicates.py
+```
+
+Teks diseragamkan spasinya, diubah dengan casefold, lalu deret `\w+` dijadikan himpunan token. Pasangan train–test dengan indeks Jaccard minimal 0,90 yang tidak identik setelah penyeragaman spasi ditandai sebagai hampir identik. Hasilnya, termasuk daftar pasangan dan tiga subset test (resmi, tanpa teks identik, tanpa teks identik atau hampir identik), tersimpan di `data/processed/near_duplicate_report.json`.
+
+Untuk evaluasi akhir, salin dari Drive ke `artifacts/models/` pipeline `models/svm_tuned_colab.joblib` serta folder `models/bert_seed42_lr5e-05/`, `models/bert_seed13_lr5e-05/`, dan `models/bert_seed2026_lr5e-05/`. Laporan per seed sudah ada di `artifacts/results/`. Lalu jalankan dari root repo di laptop dengan lingkungan `requirements-cpu.txt`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/10_evaluate_test.py
+```
+
+Skrip memeriksa checksum test, pemetaan label, pipeline SVM, dan keenam berkas tiap checkpoint, serta memastikan BERT seed 42 adalah artefak yang dibekukan di `model_selection.json`. Keluaran di `artifacts/test_eval/`:
+
+| Berkas | Isi |
+|---|---|
+| `test_report.json` | Accuracy, macro-precision, macro-recall, dan macro-F1 tiap model pada tiga subset; rata-rata dan simpangan baku BERT tiga seed; interval persentil 95% selisih macro-F1 BERT − SVM seed 42 dari 2.000 bootstrap berpasangan berstrata kelas (seed 2026); 10 pasangan intent paling sering tertukar per model beserta contoh teks; identitas artefak |
+| `per_class.csv` | Precision, recall, F1, dan support 77 intent untuk SVM dan BERT seed 42 (bahan lampiran) |
+| `confusion_svm_s42.csv`, `confusion_bert_s42.csv` | Confusion matrix 77 × 77 |
+| `predictions.csv` | Prediksi keempat model per ID test. Berkas ini disimpan di Drive `results/test_eval/`, checksum-nya dicatat di laporan |
+
+Evaluasi BERT memakai batch 32 tanpa gradien di CPU, sekitar beberapa menit per seed. Waktu inferensi pada test diukur terpisah dengan benchmark satu input.
