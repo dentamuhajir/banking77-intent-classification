@@ -1,0 +1,123 @@
+{
+  "subset": "test",
+  "rows": 3080,
+  "data_revision": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "frozen_model_version": "bert-s42-0c271660418c",
+  "model_seed": 42,
+  "test_report_predictions_sha256": "2cdaa6b47a195c1d40477e386fcff4c00e90508cc0c4ae39c36ddd2f0491d563",
+  "warmup_per_pipeline": 100,
+  "warmup_subset": "fitting",
+  "warmup_seed": 42,
+  "batch_size": 1,
+  "timer": "perf_counter_ns",
+  "started": "2026-12-19T18:25:39.852896+07:00",
+  "finished": "2026-12-19T18:41:34.593423+07:00",
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "AMD Ryzen 5 6600H with Radeon Graphics",
+    "physical_cores": 6,
+    "logical_cpus": 12,
+    "ram_bytes": 16372305920,
+    "python": "3.11.0",
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.8.0",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "joblib": "1.5.2",
+      "scikit-learn": "1.6.1",
+      "threadpoolctl": "3.6.0",
+      "psutil": "7.0.0"
+    },
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "tokenizers_parallelism": "false",
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "prefix": "libscipy_openblas",
+        "version": "0.3.29",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openmp",
+        "prefix": "libiomp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openmp",
+        "prefix": "libiomp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openmp",
+        "prefix": "vcomp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openblas",
+        "prefix": "libscipy_openblas",
+        "version": "0.3.28",
+        "num_threads": 1
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "pipeline": "svm",
+      "order_seed": 2026,
+      "rows": 3080,
+      "median_ms": 0.86835,
+      "p95_ms": 1.3184199999999995
+    },
+    {
+      "pipeline": "bert",
+      "order_seed": 2026,
+      "rows": 3080,
+      "median_ms": 108.47445,
+      "p95_ms": 172.659865
+    },
+    {
+      "pipeline": "bert",
+      "order_seed": 2027,
+      "rows": 3080,
+      "median_ms": 89.17314999999999,
+      "p95_ms": 133.03291499999995
+    },
+    {
+      "pipeline": "svm",
+      "order_seed": 2027,
+      "rows": 3080,
+      "median_ms": 0.7217,
+      "p95_ms": 0.8409499999999998
+    },
+    {
+      "pipeline": "svm",
+      "order_seed": 2028,
+      "rows": 3080,
+      "median_ms": 0.7169,
+      "p95_ms": 0.8065199999999999
+    },
+    {
+      "pipeline": "bert",
+      "order_seed": 2028,
+      "rows": 3080,
+      "median_ms": 89.17750000000001,
+      "p95_ms": 133.01560999999995
+    }
+  ],
+  "median_of_medians_ms": {
+    "svm": 0.7217,
+    "bert": 89.17750000000001
+  },
+  "observations_sha256": "fcae912032c669787bdcec80ec7b39dd60ae63df214518e1aa4d26696f3ddfcf",
+  "artifact_bytes": {
+    "svm": 3199372,
+    "bert": 439139573
+  }
+}

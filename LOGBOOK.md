@@ -129,3 +129,17 @@ Analisis sensitivitas tidak mengubah urutan model. Tanpa 7 teks identik (3.073 b
 Per kelas, BERT lebih tinggi pada 60 intent, lebih rendah pada 14, dan sama pada 3. F1 terendah SVM ada pada `top_up_failed` (0,725) dan `pending_transfer` (0,727). F1 terendah BERT ada pada `pending_transfer` (0,771) dan `top_up_failed` (0,795). Penurunan terbesar BERT terhadap SVM terjadi pada `reverted_card_payment?` (−0,114). Pasangan yang paling sering tertukar pada BERT adalah `card_arrival`–`card_delivery_estimate` (10 kasus, 5 per arah), yaitu contoh latar belakang Bab 1. Pada SVM, pasangan teratas adalah `unable_to_verify_identity`–`verify_my_identity` (9 kasus). Pasangan `top_up_failed`–`top_up_reverted` dan transfer (`pending_transfer`, `balance_not_updated_after_bank_transfer`, `transfer_not_received_by_recipient`, `transfer_timing`) sering tertukar pada kedua model.
 
 Ringkasan, metrik per kelas, dan confusion matrix tersimpan di repo pada `artifacts/test_eval/`. `predictions.csv` (SHA-256 `2cdaa6b47a195c1d40477e386fcff4c00e90508cc0c4ae39c36ddd2f0491d563`) disimpan di Drive `results/test_eval/`. [Laporan test](artifacts/test_eval/test_report.json) · [Per kelas](artifacts/test_eval/per_class.csv)
+
+## 19 Desember 2026 · Latency satu input pada test resmi
+
+Benchmark dijalankan di laptop yang sama (AMD Ryzen 5 6600H) dengan prosedur Bab 3.4.2: satu thread, batch 1, 100 pemanasan dari fitting, dan tiga putaran atas 3.080 pertanyaan test. Seluruh 18.480 label hasil pengukuran cocok dengan prediksi evaluasi test. Durasinya 16 menit (18.25–18.41 WIB).
+
+| Seed urutan | Median SVM (ms) | p95 SVM (ms) | Median BERT (ms) | p95 BERT (ms) |
+|---:|---:|---:|---:|---:|
+| 2026 | 0,868 | 1,318 | 108,474 | 172,660 |
+| 2027 | 0,722 | 0,841 | 89,173 | 133,033 |
+| 2028 | 0,717 | 0,807 | 89,178 | 133,016 |
+
+Median dari tiga median adalah **0,722 ms untuk SVM** dan **89,178 ms untuk BERT**. Median BERT sekitar 124 kali median SVM, sehingga hasil ini mendukung arah H2. Ukuran artefak SVM 3,2 MB dan checkpoint BERT 439,1 MB. Putaran pertama kedua model lebih lambat dibanding dua putaran berikutnya, dan pola serupa terlihat pada validasi. Karena itu, ringkasan memakai median antarputaran. Kedua model juga lebih cepat dibanding pengukuran validasi 13 Desember (SVM 1,314 ms, BERT 117,442 ms). Perbedaan ini kemungkinan dipengaruhi kondisi daya dan beban laptop, sehingga angka absolut perlu dibaca bersama lingkungan pengukurannya. Urutan dan besaran relatif kedua model tetap sama.
+
+[Benchmark test](artifacts/test_cpu/benchmark.json). Observasi per ID (SHA-256 `fcae912032c669787bdcec80ec7b39dd60ae63df214518e1aa4d26696f3ddfcf`) tersimpan di `artifacts/test_cpu/observations.csv` di laptop. Salin ke Drive `results/test_cpu/`.
