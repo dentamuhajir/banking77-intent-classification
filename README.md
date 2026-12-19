@@ -135,3 +135,13 @@ Skrip memeriksa checksum test, pemetaan label, pipeline SVM, dan keenam berkas t
 | `predictions.csv` | Prediksi keempat model per ID test. Berkas ini disimpan di Drive `results/test_eval/`, checksum-nya dicatat di laporan |
 
 Evaluasi BERT memakai batch 32 tanpa gradien di CPU, sekitar beberapa menit per seed. Waktu inferensi pada test diukur terpisah dengan benchmark satu input.
+
+## Latency satu input pada test resmi
+
+Jalankan setelah evaluasi test selesai, di laptop dan lingkungan yang sama dengan benchmark validasi. Tutup aplikasi berat dan gunakan charger agar CPU tidak diturunkan kecepatannya.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/11_benchmark_test.py
+```
+
+Prosedurnya sama dengan Bab 3.4.2: satu thread, batch 1, 100 pemanasan dari fitting, lalu tiga putaran atas 3.080 pertanyaan test dengan seed urutan 2026, 2027, dan 2028. Urutan blok model bergantian tiap putaran. Setiap label dicocokkan dengan `artifacts/test_eval/predictions.csv`, dan skrip berhenti bila ada yang berbeda. Ringkasan median, p95 per putaran, median dari tiga median, ukuran artefak, dan lingkungan tersimpan di `artifacts/test_cpu/benchmark.json`. Observasi per ID ada di `observations.csv`, yang disimpan di Drive `results/test_cpu/`. Durasinya sekitar 40–60 menit karena BERT memproses 9.240 permintaan.
