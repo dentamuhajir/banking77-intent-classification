@@ -167,3 +167,30 @@ Buka `http://127.0.0.1:8000/docs` untuk mencoba endpoint dari browser.
 | `GET /api/v1/model/metrics` | Keputusan model, benchmark validasi, evaluasi test, dan benchmark test. Bagian yang berkasnya belum ada bernilai `null` |
 
 Riwayat tersimpan di `backend/data/predictions.db` dan tidak masuk Git. Tes otomatis di `backend/tests/` memakai prediktor tiruan, sehingga dapat dijalankan tanpa checkpoint. Tes ini mencakup skenario Tabel 3.4 yang tidak bergantung pada model: input kosong, batas 2.000/2.001 karakter, karakter khusus, input non-Inggris dan luar domain, model belum siap, paginasi riwayat, riwayat setelah server dimulai ulang, dan halaman metrik. Uvicorn berjalan dengan satu worker. PyTorch memakai jumlah thread bawaan, yang dicatat saat mengukur latency API.
+
+## Frontend Next.js dan uji integrasi
+
+Pasang Node.js LTS (versi 20 atau lebih baru), lalu jalankan backend seperti pada bagian sebelumnya. Di terminal kedua:
+
+```powershell
+cd frontend
+npm install
+npm run build
+npm run start
+```
+
+Buka `http://localhost:3000`. Frontend memanggil backend di `http://127.0.0.1:8000`. Jika port backend berbeda, atur alamatnya lewat `NEXT_PUBLIC_API_BASE` sebelum `npm run build`.
+
+| Halaman | Isi |
+|---|---|
+| **Klasifikasi** (`/`) | Petunjuk input bahasa Inggris, kotak teks dengan penghitung 2.000 karakter, tombol Klasifikasikan, contoh pertanyaan, serta hasil berupa intent, versi model, waktu prediksi, dan ID riwayat. Pesan galat ditampilkan bila backend mati atau model belum siap |
+| **Riwayat** (`/riwayat`) | 10 prediksi per halaman, terbaru lebih dulu, dari SQLite melalui API |
+| **Evaluasi** (`/evaluasi`) | Keputusan validasi, kualitas test kedua model, bootstrap, BERT tiga seed, subset sensitivitas, dan latency validasi serta test, semuanya dibaca dari `GET /api/v1/model/metrics` |
+
+Sesudah backend dan frontend berjalan, lakukan uji konsistensi label API dan prediksi offline (Bab 3.6) dari root repo:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/12_test_api_parity.py
+```
+
+Skrip memastikan backend melayani model yang dibekukan, lalu memilih 100 pertanyaan test dengan seed 2026: satu dari setiap intent dan 23 tambahan. Setiap teks dikirim berurutan ke `POST /api/v1/classify`, dan labelnya dicocokkan dengan kolom `bert_s42` pada `artifacts/test_eval/predictions.csv`. Kriteria lulusnya 100/100. Waktu respons API (pulang-pergi localhost) dicatat terpisah dari waktu prediksi model. Hasilnya ada di `artifacts/api_parity/parity.json` dan `parity.csv`. Ke-100 permintaan juga masuk ke riwayat.

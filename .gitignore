@@ -13,3 +13,7 @@ artifacts/validation_cpu/observations.csv
 artifacts/test_eval*/predictions.csv
 artifacts/test_cpu*/observations.csv
 backend/data/
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
