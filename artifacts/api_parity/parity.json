@@ -1,0 +1,18 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "model_version": "bert-s42-0c271660418c",
+  "offline_column": "bert_s42",
+  "sample_seed": 2026,
+  "sample_size": 100,
+  "classes_covered": 77,
+  "matches": 100,
+  "passed": true,
+  "api_response_ms": {
+    "median": 67.10575,
+    "p95": 87.8403,
+    "note": "pulang-pergi localhost, berurutan, termasuk validasi, serialisasi, dan SQLite"
+  },
+  "pipeline_latency_ms_median": 51.6794,
+  "test_report_predictions_sha256": "2cdaa6b47a195c1d40477e386fcff4c00e90508cc0c4ae39c36ddd2f0491d563",
+  "finished": "2026-12-25T12:45:48.141357+07:00"
+}
