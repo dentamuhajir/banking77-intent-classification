@@ -143,3 +143,18 @@ Benchmark dijalankan di laptop yang sama (AMD Ryzen 5 6600H) dengan prosedur Bab
 Median dari tiga median adalah **0,722 ms untuk SVM** dan **89,178 ms untuk BERT**. Median BERT sekitar 124 kali median SVM, sehingga hasil ini mendukung arah H2. Ukuran artefak SVM 3,2 MB dan checkpoint BERT 439,1 MB. Putaran pertama kedua model lebih lambat dibanding dua putaran berikutnya, dan pola serupa terlihat pada validasi. Karena itu, ringkasan memakai median antarputaran. Kedua model juga lebih cepat dibanding pengukuran validasi 13 Desember (SVM 1,314 ms, BERT 117,442 ms). Perbedaan ini kemungkinan dipengaruhi kondisi daya dan beban laptop, sehingga angka absolut perlu dibaca bersama lingkungan pengukurannya. Urutan dan besaran relatif kedua model tetap sama.
 
 [Benchmark test](artifacts/test_cpu/benchmark.json). Observasi per ID (SHA-256 `fcae912032c669787bdcec80ec7b39dd60ae63df214518e1aa4d26696f3ddfcf`) tersimpan di `artifacts/test_cpu/observations.csv` di laptop. Salin ke Drive `results/test_cpu/`.
+
+## 25 Desember 2026 · Uji integrasi API dan prototipe web
+
+Backend FastAPI dan frontend Next.js dijalankan di laptop yang sama dengan model `bert-s42-0c271660418c`. `/health` melaporkan status `ready`, dan ketiga halaman (Klasifikasi, Riwayat, Evaluasi) tampil dengan data dari API. Uji coba manual memakai tiga pertanyaan. Permintaan pertama butuh 651,5 ms karena masih tahap pemanasan, sedangkan dua permintaan berikutnya sekitar 80 ms. “When will my card arrive?” diberi label `card_delivery_estimate`. Pasangan ini memang paling sering tertukar pada BERT di data test.
+
+`scripts/12_test_api_parity.py` mengirim 100 pertanyaan test (seed 2026, mencakup 77 intent) secara berurutan ke `POST /api/v1/classify`. **Ke-100 label API sama dengan prediksi offline** kolom `bert_s42` di `predictions.csv` (SHA-256 `2cdaa6b4…1d563`), sehingga kriteria parity 100/100 terpenuhi. Sebanyak 97 dari 100 label juga sesuai dengan label asli. Tiga kesalahannya identik dengan prediksi offline, yaitu ID 1324, 1381, dan 1055.
+
+| Ukuran | Median (ms) | p95 (ms) |
+|---|---:|---:|
+| Respons API pulang-pergi localhost (validasi, prediksi, serialisasi, SQLite) | 67,106 | 87,840 |
+| Waktu prediksi di dalam backend | 51,679 | – |
+
+Angka latency ini menggambarkan pengalaman pengguna prototipe dan tidak menggantikan benchmark Bab 3.4.2. Backend tidak membatasi PyTorch ke satu thread, sehingga waktu prediksinya lebih cepat dibanding benchmark satu thread (BERT 89,178 ms). Selisih respons API dengan waktu prediksi, sekitar 15 ms, adalah biaya HTTP lokal, validasi, dan penulisan riwayat.
+
+Tes otomatis backend (`pytest`) belum dilaporkan dari laptop. Tangkapan layar ketiga halaman disimpan di luar Git untuk Bab 4.5. [Hasil parity](artifacts/api_parity/parity.json) · [Per pertanyaan](artifacts/api_parity/parity.csv)

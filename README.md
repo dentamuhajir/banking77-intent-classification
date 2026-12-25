@@ -194,3 +194,5 @@ Sesudah backend dan frontend berjalan, lakukan uji konsistensi label API dan pre
 ```
 
 Skrip memastikan backend melayani model yang dibekukan, lalu memilih 100 pertanyaan test dengan seed 2026: satu dari setiap intent dan 23 tambahan. Setiap teks dikirim berurutan ke `POST /api/v1/classify`, dan labelnya dicocokkan dengan kolom `bert_s42` pada `artifacts/test_eval/predictions.csv`. Kriteria lulusnya 100/100. Waktu respons API (pulang-pergi localhost) dicatat terpisah dari waktu prediksi model. Hasilnya ada di `artifacts/api_parity/parity.json` dan `parity.csv`. Ke-100 permintaan juga masuk ke riwayat.
+
+Hasil 25 Desember 2026: **100/100 cocok**. Median respons API 67,1 ms dan p95 87,8 ms; median waktu prediksi di backend 51,7 ms. Backend memakai thread PyTorch bawaan, jadi angka ini bukan pengganti benchmark satu thread.

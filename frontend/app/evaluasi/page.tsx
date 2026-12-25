@@ -14,6 +14,8 @@ const SUBSETS: Record<string, string> = {
   without_exact_or_near: "Tanpa teks identik/hampir identik",
 };
 
+const ORDER = ["svm", "bert"];
+
 function LatencyTable({ rounds, title }: { rounds: Round[]; title: string }) {
   return (
     <>
@@ -23,7 +25,9 @@ function LatencyTable({ rounds, title }: { rounds: Round[]; title: string }) {
           <tr><th>Pipeline</th><th className="num">Seed urutan</th><th className="num">Median (ms)</th><th className="num">p95 (ms)</th></tr>
         </thead>
         <tbody>
-          {rounds.map((r) => (
+          {[...rounds]
+            .sort((a, b) => ORDER.indexOf(a.pipeline) - ORDER.indexOf(b.pipeline) || a.order_seed - b.order_seed)
+            .map((r) => (
             <tr key={`${r.pipeline}-${r.order_seed}`}>
               <td>{NAMES[r.pipeline] ?? r.pipeline}</td>
               <td className="num">{r.order_seed}</td>
