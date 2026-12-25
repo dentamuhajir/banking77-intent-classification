@@ -157,4 +157,4 @@ Backend FastAPI dan frontend Next.js dijalankan di laptop yang sama dengan model
 
 Angka latency ini menggambarkan pengalaman pengguna prototipe dan tidak menggantikan benchmark Bab 3.4.2. Backend tidak membatasi PyTorch ke satu thread, sehingga waktu prediksinya lebih cepat dibanding benchmark satu thread (BERT 89,178 ms). Selisih respons API dengan waktu prediksi, sekitar 15 ms, adalah biaya HTTP lokal, validasi, dan penulisan riwayat.
 
-Tes otomatis backend (`pytest`) belum dilaporkan dari laptop. Tangkapan layar ketiga halaman disimpan di luar Git untuk Bab 4.5. [Hasil parity](artifacts/api_parity/parity.json) · [Per pertanyaan](artifacts/api_parity/parity.csv)
+Tes otomatis backend dijalankan di laptop: **10 passed** dalam 1,77 detik, dengan satu peringatan deprecation dari `starlette.testclient` tentang `httpx` yang tidak memengaruhi hasil. Tangkapan layar ketiga halaman disimpan di luar Git untuk Bab 4.5. [Hasil parity](artifacts/api_parity/parity.json) · [Per pertanyaan](artifacts/api_parity/parity.csv)
